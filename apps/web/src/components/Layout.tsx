@@ -1,4 +1,5 @@
 // App shell: navigation, ⌘K search, data freshness. Tell is dark-only.
+import { BetaBanner } from "./BetaBanner";
 import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
@@ -109,6 +110,7 @@ export function Layout() {
   return (
     <div className="min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:p-2">Skip to content</a>
+      <BetaBanner />
       <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-4 px-4">
           <Link to="/" className="shrink-0 rounded-md"><Logo /></Link>

@@ -4,6 +4,7 @@ import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Link, Navigate, RouterProvider, useParams, useRouteError } from "react-router";
 import { Layout } from "./components/Layout";
+import { Protected } from "./components/Protected";
 import { Card, Empty, Skeleton } from "./components/ui";
 import Home from "./home/Home";
 import Pulse from "./pages/Pulse";
@@ -45,10 +46,10 @@ const router = createBrowserRouter([
   {
   element: <Layout />, errorElement: <RouteError />,
   children: [
-    { path: "pulse", element: <Pulse /> },
-    { path: "signals", element: page(<Signals />) },
+    { path: "pulse", element: <Protected title="the dashboard"><Pulse /></Protected> },
+    { path: "signals", element: <Protected title="Signals">{page(<Signals />)}</Protected> },
     { path: "signals/:id", element: page(<Signal />) },
-    { path: "markets", element: page(<Markets />) },
+    { path: "markets", element: <Protected title="Markets">{page(<Markets />)}</Protected> },
     { path: "markets/:id", element: <Moved to="m" /> },
     { path: "m", element: page(<SearchPage kind="market" />) },
     { path: "m/:id", element: page(<MarketIntel />) },
@@ -59,7 +60,7 @@ const router = createBrowserRouter([
     { path: "w/:address", element: page(<WalletIntel />) },
     { path: "p/:market", element: page(<PerpIntel />) },
     { path: "wallets/:address", element: <Moved to="w" /> },
-    { path: "leaderboard", element: page(<Leaderboard />) },
+    { path: "leaderboard", element: <Protected title="the Leaderboard">{page(<Leaderboard />)}</Protected> },
     { path: "ledger", element: page(<Ledger />) },
     { path: "*", element: <NotFound /> },
   ],

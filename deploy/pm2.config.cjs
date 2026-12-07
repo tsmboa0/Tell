@@ -26,6 +26,9 @@ const app = (name, service, args, mem, extra = {}) => ({
 
 module.exports = {
   apps: [
+    // Cloudflare Tunnel for tellanalytics.xyz (deploy/scripts/cloudflare-tunnel.sh); about 30 MB
+    { name: "tunnel", cwd: root, script: path.join(root, "deploy/scripts/cloudflare-tunnel.sh"), interpreter: "bash", max_memory_restart: "150M",
+      restart_delay: 5000, exp_backoff_restart_delay: 2000, merge_logs: true, time: true },
     app("world-live", "ingest-world", "live", 400),
     // list every World signature (resumable, ~1 credit per 1,000), then resume the 60-day segment where it stopped
     // history may use more of the Helius Developer limit (50 req/s); live keeps the remainder

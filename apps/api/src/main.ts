@@ -19,35 +19,38 @@ import { api } from "./routes.js";
 const app = new Hono();
 const webDist = join(dirname(fileURLToPath(import.meta.url)), "../../web/dist");
 
-// Everything lives under /tell (BASE): nginx forwards https://<host>/tell/... unchanged. /api stays for local tools.
-const BASE = "/tell";
-app.use("/api/*", cors());
-app.use(`${BASE}/api/*`, cors());
+// Where the web app lives: "/tell" (the default: nginx forwards https://<host>/tell/... unchanged) or the root ("") on a
+// domain of its own. To move to a domain, set TELL_BASE=/ and TELL_PUBLIC_ORIGIN=https://<domain> in the server .env and
+// build the web app with the same TELL_BASE (scripts/server.sh reads it from .env.deploy). Old /tell/... pages then
+// redirect to the same page on the domain; /tell/api keeps answering so nothing in flight breaks.
+const BASE = (process.env.TELL_BASE ?? "/tell").replace(/\/+$/, "");
+const ORIGIN = (process.env.TELL_PUBLIC_ORIGIN ?? "").replace(/\/+$/, "");
+const API_PREFIXES = [...new Set(["/api", "/tell/api", `${BASE}/api`])];
+for (const p of API_PREFIXES) app.use(`${p}/*`, cors());
 app.use("*", compress());
 app.onError((err, c) => {
   console.error(`${c.req.method} ${c.req.path}: ${err.message}`);
   return c.json({ error: "internal error" }, 500);
 });
-app.route("/api/auth", auth);
-app.route(`${BASE}/api/auth`, auth);
-app.route("/api", intel);
-app.route(`${BASE}/api`, intel);
-app.route("/api", walletIntel);
-app.route(`${BASE}/api`, walletIntel);
-app.route("/api", perpIntel);
-app.route(`${BASE}/api`, perpIntel);
-app.route("/api", apiKeys);
-app.route(`${BASE}/api`, apiKeys);
-app.route("/api", api);
-app.route(`${BASE}/api`, api);
-app.get("/api/*", (c) => c.json({ error: "not found" }, 404));
-app.get(`${BASE}/api/*`, (c) => c.json({ error: "not found" }, 404));
-app.get("/", (c) => c.redirect(`${BASE}/`));
-app.get(BASE, (c) => c.redirect(`${BASE}/`));
+for (const p of API_PREFIXES) {
+  app.route(`${p}/auth`, auth);
+  app.route(p, intel); app.route(p, walletIntel); app.route(p, perpIntel); app.route(p, apiKeys); app.route(p, api);
+  app.get(`${p}/*`, (c) => c.json({ error: "not found" }, 404));
+}
+if (BASE) {
+  app.get("/", (c) => c.redirect(`${BASE}/`));
+  app.get(BASE, (c) => c.redirect(`${BASE}/`));
+} else {
+  // the app moved to the root of its own domain: old /tell/... pages go to the same page there
+  const moved = (c: { req: { url: string }; redirect: (u: string, s: 301) => Response }) => {
+    const u = new URL(c.req.url); return c.redirect(`${ORIGIN}${u.pathname.replace(/^\/tell/, "") || "/"}${u.search}`, 301);
+  };
+  app.get("/tell", moved); app.get("/tell/*", moved);
+}
 
 if (existsSync(webDist)) {
   const root = webDist.replace(process.cwd() + "/", "");
-  const strip = (p: string) => p.slice(BASE.length) || "/";
+  const strip = (p: string) => (BASE ? p.slice(BASE.length) : p) || "/";
   app.use(`${BASE}/assets/*`, serveStatic({ root, rewriteRequestPath: strip, onFound: (_p, c) => { c.header("Cache-Control", "public, max-age=31536000, immutable"); } }));
   app.use(`${BASE}/*`, serveStatic({ root, rewriteRequestPath: strip }));
   const index = readFileSync(join(webDist, "index.html"), "utf8");

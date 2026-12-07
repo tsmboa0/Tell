@@ -1,4 +1,5 @@
 // Public landing page. Hero: the live tape of real trades (TapeField), the one line that matters, and the depth numbers.
+import { BetaBanner } from "../components/BetaBanner";
 import { useQuery } from "@tanstack/react-query";
 import { Check, Languages, Search } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
@@ -134,7 +135,7 @@ function Hero() {
   const text = useRef<HTMLDivElement>(null);
   const requireAuth = useRequireAuth();
   return (
-    <section className="relative flex min-h-[600px] flex-col overflow-hidden" style={{ height: "min(100dvh, 980px)" }}>
+    <section className="relative flex min-h-[600px] flex-col overflow-hidden" style={{ height: "min(calc(100dvh - var(--beta-h, 0px)), 980px)" }}>
       {data && <TapeField trades={data.trades} headline={text} onOpen={() => requireAuth("/signals")} />}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,var(--bg)_0%,color-mix(in_oklab,var(--bg)_72%,transparent)_30%,transparent_62%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-bg to-transparent" />
@@ -185,6 +186,7 @@ export default function Home() {
   if (preview && SECTIONS[preview]) return <div className="min-h-dvh bg-bg">{SECTIONS[preview]!()}<SignInModal /></div>;
   return (
     <div className="min-h-dvh bg-bg">
+      <BetaBanner />
       <Hero />
       <SignInModal />
       <DemoSection />

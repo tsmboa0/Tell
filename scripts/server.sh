@@ -10,7 +10,7 @@
 set -euo pipefail
 
 # the server and its key live outside the repo: export them, or put them in .env.deploy (git-ignored)
-[ -f "$(dirname "$0")/../.env.deploy" ] && . "$(dirname "$0")/../.env.deploy"
+if [ -f "$(dirname "$0")/../.env.deploy" ]; then set -a; . "$(dirname "$0")/../.env.deploy"; set +a; fi   # exported: the web build reads TELL_BASE
 HOST="${TELL_SERVER:?set TELL_SERVER=user@host (in .env.deploy or your shell)}"
 KEY="${TELL_SSH_KEY:-$HOME/.ssh/tell_deploy_ed25519}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
