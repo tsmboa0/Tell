@@ -1,0 +1,35 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.keypair.json
+keys/
+
+# deps and builds
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+.turbo/
+target/
+__pycache__/
+*.pyc
+.venv/
+
+# data
+infra/data/
+*.parquet
+fixtures/replays/*.jsonl.gz
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
+
+# runtime logs
+logs/
+
+# local exports (the API reads apps/api/data/world-markets.json)
+/world-markets.json
+/world-market-links.txt

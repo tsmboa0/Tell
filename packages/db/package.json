@@ -1,0 +1,14 @@
+{
+  "name": "@tell/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "tsx migrate.ts"
+  },
+  "dependencies": {
+    "@clickhouse/client": "^1.25.0",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15"
+  }
+}

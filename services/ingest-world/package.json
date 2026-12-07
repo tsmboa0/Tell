@@ -1,0 +1,25 @@
+{
+  "name": "@tell/ingest-world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --env-file=../../.env src/main.ts live",
+    "live": "tsx --env-file=../../.env src/main.ts live",
+    "backfill": "tsx --env-file=../../.env src/main.ts backfill",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@clickhouse/client": "^1.25.0",
+    "@tell/world-decoder": "workspace:*",
+    "pg": "^8.23.1"
+  }
+}

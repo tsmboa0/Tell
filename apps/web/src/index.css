@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens: PLAN.md §20.2. Light first, dark overrides. */
+:root {
+  --bg: #F3F5F7; --surface: #FFFFFF; --surface-2: #EDF1F4; --surface-3: #E3E8ED;
+  --fg: #101820; --fg-2: #4B5866; --fg-3: #5F6B78;
+  --line: #DAE0E6; --line-2: #C3CBD4;
+  --accent: #0F766E; --accent-soft: #0F766E1F;
+  --yes: #2563EB; --no: #D33F4C;
+  --heat-1: #FBE7BD; --heat-2: #F0A02A; --heat-3: #C2410C;
+  --good: #0A7F37; --warn: #8F5A00; --crit: #C22F3C; --ctx: #9AA3AE;
+}
+.dark {
+  --bg: #0B0F14; --surface: #121820; --surface-2: #18202A; --surface-3: #212B37;
+  --fg: #E6EBF0; --fg-2: #A0ABB8; --fg-3: #7D8A99;
+  --line: #222C38; --line-2: #323E4D;
+  --accent: #2DD4BF; --accent-soft: #2DD4BF1F;
+  --yes: #60A5FA; --no: #FF6B78;
+  --heat-1: #5A3B12; --heat-2: #D98B1E; --heat-3: #F2B13C;
+  --good: #45CF7B; --warn: #F2B13C; --crit: #FF6B78; --ctx: #5E6A78;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-surface-2: var(--surface-2); --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg); --color-fg-2: var(--fg-2); --color-fg-3: var(--fg-3);
+  --color-line: var(--line); --color-line-2: var(--line-2);
+  --color-accent: var(--accent); --color-accent-soft: var(--accent-soft);
+  --color-yes: var(--yes); --color-no: var(--no);
+  --color-heat-1: var(--heat-1); --color-heat-2: var(--heat-2); --color-heat-3: var(--heat-3);
+  --color-good: var(--good); --color-warn: var(--warn); --color-crit: var(--crit); --color-ctx: var(--ctx);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+::selection { background: var(--accent-soft); }
+/* in the base layer so utilities (e.g. focus-visible:outline-none on the hero search input) can override it */
+@layer base { :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop-in { animation: pop-in 380ms cubic-bezier(.34,1.56,.64,1) both; }
+  .pulse-once { animation: pulse-once 1.2s ease-out 1; }
+  .slide-in { animation: slide-in 260ms cubic-bezier(.2,.8,.2,1) both; }
+}
+@keyframes pulse-once { 0% { box-shadow: 0 0 0 0 var(--accent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.skeleton { background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2)); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) { .skeleton { animation: shimmer 1.4s linear infinite; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: no-preference) { .tell-glow { animation: tell-glow 2.4s ease-in-out infinite; } }
+@keyframes tell-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+@keyframes blink { to { visibility: hidden; } }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Tell">
+  <title>Tell</title>
+  <rect width="1024" height="1024" fill="#0B0F14"/>
+  <g transform="translate(146.20 134.40) scale(23.6)">
+    <path fill="#E6EBF0" d="M14 5.5h13v5h-8v17h-5z"/>
+    <circle fill="#2DD4BF" cx="7.5" cy="8" r="3.5"/>
+  </g>
+</svg>
