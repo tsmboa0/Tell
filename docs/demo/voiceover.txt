@@ -1,0 +1,42 @@
+April. Brand-new wallets bet on a US–Iran ceasefire, hours before it was announced.
+February. Fresh accounts made a million dollars, hours before the strikes on Iran.
+November. Sixteen new wallets turned twenty thousand dollars into three hundred and fifty thousand, before Jensen Huang's return.
+
+Someone always knows first. By the time the price moves, they've already been paid.
+Tell is intelligence for Solana's prediction markets and perps. It shows you who's moving, while it still matters.
+
+We replayed one inside Tell.
+In the days before the news, forty-two wallets, each less than a day old, put twenty thousand dollars into YES, at under four cents.
+One bet four thousand dollars, at thirty-seven to one.
+Tell sees every one of them, to the minute.
+And it watches for that pattern, live, on every market.
+
+Search any market, perp or wallet. Tell reads it for you.
+Who's buying, from top-skill wallets to the crowd, and where their money went.
+When proven wallets disagree with the crowd, you see it first.
+And a machine-learning model watches every market for the moment it stops behaving like itself.
+
+Click any wallet: its record, its edge, the wallets it moves with, and what kind of trader it is.
+Then act on it, on World, in one click.
+
+The dashboard: where the money is going right now, and live signals for prediction markets and perps.
+
+In October 2025, nineteen billion dollars of leverage was wiped out in a single day.
+Tell maps exactly where traders get liquidated, and a machine-learning model reads that map every fifteen minutes to warn when a cascade is building.
+
+A signal you can edit later is worthless.
+Every Tell signal is hashed and written on Solana within a minute, before its market resolves, and graded in public.
+Anyone can verify it, right in the browser.
+
+Underneath it all is machine learning, trained on Tell's own data: eighty million trades, eleven million resolved positions, seven hundred thousand moments across thirty-four perps markets.
+Every model is tested on months it has never seen, with nothing from the future leaking in, and it only goes live if it beats our rules.
+Three did.
+The cascade model's riskiest alerts caught three quarters of the liquidation waves, an hour before they hit.
+The anomaly model's alerts came before big price moves almost five times as often as normal.
+And trader styles, learned across three hundred thousand wallets.
+Two models didn't beat the market price yet, so they stay off. We publish that too.
+This is version one. Every market that resolves is new training data, so every retrain makes them sharper.
+
+Everything you've seen is in the API.
+Tell. Every market has a tell.
+tell analytics dot x y z

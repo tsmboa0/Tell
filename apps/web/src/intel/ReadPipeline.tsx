@@ -53,7 +53,7 @@ export function ReadPipeline({ kicker, title, sentence, working, steps, locked, 
                 <div><div className="text-[10px] font-medium uppercase tracking-[0.16em] text-fg-3">{lockedLabel}</div>
                   <button onClick={() => openSignIn(`${loc.pathname}${loc.search}`)} className="mt-1 inline-flex items-center gap-1 text-[12.5px] font-medium text-accent hover:underline">Sign in to see it <ArrowUpRight className="size-3.5" /></button></div>
               </div>
-            ) : <div className={`transition-opacity duration-500 ${done ? "opacity-100" : "opacity-40"}`}>{result(ease, done)}</div>}
+            ) : <div data-demo="read-result" className={`transition-opacity duration-500 ${done ? "opacity-100" : "opacity-40"}`}>{result(ease, done)}</div>}
           </div>
         </div>
       </div>

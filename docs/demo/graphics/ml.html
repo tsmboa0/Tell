@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- The machine-learning section, timed to the voice-over (seconds from "Underneath it all…"; docs/demo/out/audio/vo/
+     brian-v2-cues.json). Every number is from the held-out results in ml/*/results. Deterministic: window.render(t). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  .scene { position: absolute; inset: 0; padding: 0 96px; display: flex; flex-direction: column; justify-content: center; }
+  .top { position: absolute; left: 96px; top: 56px; }
+  h2 { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 46px; letter-spacing: -0.025em; color: var(--fg); }
+  h2 em { font-style: normal; color: var(--accent); }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+  .tile { border: 1px solid rgba(255,255,255,0.07); background: rgba(18,24,32,0.7); border-radius: 18px; padding: 24px 22px; }
+  .tile .v { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 46px; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tile .l { font-size: 15px; color: var(--fg-2); margin-top: 6px; }
+  .bar { position: relative; display: flex; height: 64px; margin-top: 54px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+  .seg { display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .seg.tr { flex: 6; background: rgba(160,171,184,0.10); color: var(--fg-2); }
+  .seg.ca { flex: 2; background: rgba(160,171,184,0.18); color: var(--fg-2); border-left: 1px solid rgba(255,255,255,0.08); }
+  .seg.te { flex: 3; background: rgba(45,212,191,0.08); color: var(--accent); border-left: 1px solid rgba(45,212,191,0.4); }
+  .bul { margin-top: 30px; display: flex; flex-direction: column; gap: 16px; font-size: 21px; color: var(--fg-2); }
+  .bul b { color: var(--fg); font-weight: 600; }
+  .chk { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(69,207,123,0.15); color: #45CF7B; font-size: 15px; margin-right: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .card { border: 1px solid rgba(255,255,255,0.08); background: rgba(18,24,32,0.75); border-radius: 18px; padding: 22px; }
+  .card .s { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.16em; color: #45CF7B; display: flex; align-items: center; gap: 8px; }
+  .card .s i { width: 7px; height: 7px; border-radius: 50%; background: #45CF7B; box-shadow: 0 0 10px rgba(69,207,123,0.8); }
+  .card .n { font-family: "Space Grotesk", sans-serif; font-size: 24px; font-weight: 500; margin-top: 12px; letter-spacing: -0.01em; }
+  .big { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 150px; line-height: 1; letter-spacing: -0.05em; color: var(--accent); text-shadow: 0 0 60px rgba(45,212,191,0.3); font-variant-numeric: tabular-nums; }
+  .cap { font-family: "Space Grotesk", sans-serif; font-size: 30px; letter-spacing: -0.015em; color: var(--fg); margin-top: 18px; max-width: 900px; line-height: 1.25; }
+  .cmp { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; width: 760px; }
+  .row { display: grid; grid-template-columns: 260px 1fr 70px; align-items: center; gap: 16px; font-size: 17px; color: var(--fg-2); }
+  .track { height: 14px; border-radius: 7px; background: rgba(255,255,255,0.05); overflow: hidden; }
+  .fill { height: 100%; border-radius: 7px; background: var(--accent); }
+  .fill.mute { background: rgba(160,171,184,0.45); }
+  .row .p { font-family: "JetBrains Mono", monospace; color: var(--fg); text-align: right; }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; max-width: 1000px; }
+  .chip { padding: 14px 22px; border-radius: 999px; border: 1px solid rgba(45,212,191,0.35); background: rgba(45,212,191,0.07); font-family: "Space Grotesk", sans-serif; font-size: 24px; color: var(--fg); }
+</style></head>
+<body><div class="stage"><div class="glow" id="glow"></div><div class="grid"></div>
+  <div class="top kicker"><span class="dot"></span>Machine learning · trained on Tell's own data</div>
+
+  <div class="scene" id="A">
+    <h2>Trained on <em>Tell's own data</em></h2>
+    <div class="tiles">
+      <div class="tile" id="a1"><div class="v" id="v1">0</div><div class="l">trades</div></div>
+      <div class="tile" id="a2"><div class="v" id="v2">0</div><div class="l">resolved positions</div></div>
+      <div class="tile" id="a3"><div class="v" id="v3">0</div><div class="l">perps moments, every 15 minutes</div></div>
+      <div class="tile" id="a4"><div class="v" id="v4">0</div><div class="l">perps markets</div></div>
+    </div>
+  </div>
+
+  <div class="scene" id="B">
+    <h2>Tested on months it <em>never saw</em></h2>
+    <div class="bar" id="bar"><div class="seg tr">Train</div><div class="seg ca">Calibrate</div><div class="seg te" id="te">Unseen months · test</div></div>
+    <div class="bul">
+      <div id="b1"><span class="chk">✓</span><b>No look-ahead.</b> Every input uses only what was known at that moment.</div>
+      <div id="b2"><span class="chk">✓</span><b>Goes live only if it beats the rules</b> on those unseen months.</div>
+    </div>
+  </div>
+
+  <div class="scene" id="C">
+    <h2><em>Three did.</em></h2>
+    <div class="cards">
+      <div class="card" id="c1"><div class="s"><i></i>LIVE</div><div class="n">Liquidation cascade risk</div></div>
+      <div class="card" id="c2"><div class="s"><i></i>LIVE</div><div class="n">Market anomaly detector</div></div>
+      <div class="card" id="c3"><div class="s"><i></i>LIVE</div><div class="n">Trader style clusters</div></div>
+    </div>
+  </div>
+
+  <div class="scene" id="D">
+    <div class="kicker" style="margin-bottom:18px"><span class="dot"></span>Liquidation cascade risk</div>
+    <div class="big" id="d77">0%</div>
+    <div class="cap">of the next hour's liquidation waves came in its riskiest 5% of moments.</div>
+    <div class="cmp">
+      <div class="row"><span>Tell's model</span><div class="track"><div class="fill" id="dm"></div></div><span class="p">77%</span></div>
+      <div class="row"><span>Best simple baseline</span><div class="track"><div class="fill mute" id="db"></div></div><span class="p">67%</span></div>
+    </div>
+  </div>
+
+  <div class="scene" id="E">
+    <div class="kicker" style="margin-bottom:18px"><span class="dot"></span>Market anomaly detector</div>
+    <div class="big" id="e48">0×</div>
+    <div class="cap">as likely to see a 5¢+ price move within 6 hours.</div>
+    <div class="cmp">
+      <div class="row"><span>Hours it flagged</span><div class="track"><div class="fill" id="ef"></div></div><span class="p">43%</span></div>
+      <div class="row"><span>An ordinary hour</span><div class="track"><div class="fill mute" id="eo"></div></div><span class="p">9%</span></div>
+    </div>
+  </div>
+
+  <div class="scene" id="F">
+    <div class="kicker" style="margin-bottom:18px"><span class="dot"></span>Trader style clusters</div>
+    <h2><span id="fw">0</span> wallets, <em>five styles</em></h2>
+    <div class="chips">
+      <div class="chip" id="f1">Favourite buyer</div><div class="chip" id="f2">Late, near-resolution trader</div><div class="chip" id="f3">Politics specialist</div>
+      <div class="chip" id="f4">Flipper</div><div class="chip" id="f5">Long-shot hunter</div>
+    </div>
+  </div>
+</div>
+<script>
+// beat times, seconds from "Underneath it all" (117.58 s in brian-v2)
+const T = { c80: 4.20, c11: 5.74, c700: 8.12, c34: 9.68, tested: 11.86, never: 13.74, leak: 16.04, beats: 18.66, three: 20.66, cascade: 21.60, anomaly: 28.32, styles: 33.98, end: 38.6 };
+const $ = (id) => document.getElementById(id);
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const fade = (el, t, a, b, d = 0.45) => { const k = Math.min(ease((t - a) / d), 1 - ease((t - (b - d)) / d)); el.style.opacity = Math.max(0, k); el.style.transform = `translateY(${(1 - ease((t - a) / d)) * 14}px)`; };
+const pop = (el, t, at, dy = 12) => { const k = ease((t - at) / 0.5); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px) scale(${0.97 + 0.03 * k})`; };
+const count = (t, at, to, dur = 1.0) => to * ease((t - at) / dur);
+const M = (v) => (v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : v >= 1e3 ? Math.round(v / 1e3) + "k" : Math.round(v).toString());
+window.render = (t) => {
+  fade($("A"), t, 0, T.tested); fade($("B"), t, T.tested, T.three); fade($("C"), t, T.three, T.cascade + 0.2, 0.35);
+  fade($("D"), t, T.cascade, T.anomaly); fade($("E"), t, T.anomaly, T.styles); fade($("F"), t, T.styles, T.end + 1);
+  [["a1", T.c80 - 0.3], ["a2", T.c11 - 0.3], ["a3", T.c700 - 0.3], ["a4", T.c34 - 0.3]].forEach(([id, at]) => pop($(id), t, at));
+  $("v1").textContent = M(count(t, T.c80 - 0.3, 80.7e6)); $("v2").textContent = M(count(t, T.c11 - 0.3, 11.09e6));
+  $("v3").textContent = M(count(t, T.c700 - 0.3, 713607)); $("v4").textContent = Math.round(count(t, T.c34 - 0.3, 34, 0.8));
+  const kb = ease((t - T.tested - 0.2) / 1.2); $("bar").style.clipPath = `inset(0 ${(1 - kb) * 100}% 0 0)`;
+  const kt = ease((t - T.never) / 0.6); $("te").style.boxShadow = `inset 0 0 ${40 * kt}px rgba(45,212,191,${0.35 * kt})`; $("te").style.background = `rgba(45,212,191,${0.08 + 0.14 * kt})`;
+  pop($("b1"), t, T.leak - 0.2); pop($("b2"), t, T.beats - 0.2);
+  pop($("c1"), t, T.three - 0.1); pop($("c2"), t, T.three + 0.15); pop($("c3"), t, T.three + 0.3);
+  $("d77").textContent = Math.round(count(t, T.cascade + 0.3, 77, 1.4)) + "%";
+  $("dm").style.width = `${77 * ease((t - T.cascade - 1.0) / 1.2)}%`; $("db").style.width = `${67 * ease((t - T.cascade - 1.4) / 1.2)}%`;
+  $("e48").textContent = count(t, T.anomaly + 0.3, 4.8, 1.3).toFixed(1) + "×";
+  $("ef").style.width = `${43 * ease((t - T.anomaly - 0.8) / 1.2)}%`; $("eo").style.width = `${9 * ease((t - T.anomaly - 1.2) / 1.2)}%`;
+  $("fw").textContent = Math.round(count(t, T.styles + 0.2, 298225, 1.2)).toLocaleString("en-US");
+  ["f1", "f2", "f3", "f4", "f5"].forEach((id, i) => pop($(id), t, T.styles + 0.6 + i * 0.22, 8));
+  $("glow").style.transform = `scale(${1 + t * 0.004}) translateX(${-t * 1.5}px)`;
+};
+window.render(0);
+</script></body></html>

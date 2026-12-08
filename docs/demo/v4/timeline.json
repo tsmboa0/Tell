@@ -1,0 +1,2977 @@
+{
+ "total": 154.56,
+ "fade": 0.35,
+ "segments": [
+  {
+   "id": "board",
+   "src": "board.html?scene=open&cues=%7B%22april%22%3A%203.24%2C%20%22eight%22%3A%206.86%2C%20%22feb%22%3A%209.14%2C%20%22million%22%3A%2010.82%2C%20%22hours%22%3A%2012.1%2C%20%22nov%22%3A%2014.3%2C%20%22nvHead%22%3A%2015.600000000000001%2C%20%22nv20k%22%3A%2016.64%2C%20%22nvNote%22%3A%2018.84%2C%20%22allOn%22%3A%2022.1%2C%20%22spotted%22%3A%2025.22%2C%20%22end%22%3A%2027.64%7D",
+   "start": 0,
+   "end": 27.49,
+   "clock": "global"
+  },
+  {
+   "id": "built",
+   "src": "title.html?card=built",
+   "start": 27.49,
+   "end": 30.15,
+   "clock": "local"
+  },
+  {
+   "id": "tour",
+   "src": "browser.html?shot=tour",
+   "start": 30.15,
+   "end": 69.68,
+   "clock": "global"
+  },
+  {
+   "id": "dash",
+   "src": "browser.html?shot=dash",
+   "start": 69.68,
+   "end": 79.73,
+   "clock": "global"
+  },
+  {
+   "id": "board2",
+   "src": "board.html?scene=perps&cues=%7B%22drop%22%3A%200.3%2C%20%22mark%22%3A%202.369999999999996%2C%20%22note%22%3A%204.569999999999996%2C%20%22end%22%3A%208.61%7D",
+   "start": 79.73,
+   "end": 88.04,
+   "clock": "local"
+  },
+  {
+   "id": "perps",
+   "src": "browser.html?shot=perps",
+   "start": 88.04,
+   "end": 94.09,
+   "clock": "global"
+  },
+  {
+   "id": "ledger",
+   "src": "browser.html?shot=ledger",
+   "start": 94.09,
+   "end": 107.09,
+   "clock": "global"
+  },
+  {
+   "id": "models",
+   "src": "browser.html?shot=models",
+   "start": 107.09,
+   "end": 142.54,
+   "clock": "global"
+  },
+  {
+   "id": "close",
+   "src": "title.html?card=close",
+   "start": 142.54,
+   "end": 148.2,
+   "clock": "local"
+  },
+  {
+   "id": "end",
+   "src": "title.html?card=end",
+   "start": 148.2,
+   "end": 154.56,
+   "clock": "local"
+  }
+ ],
+ "chapters": [
+  {
+   "t": 40.78,
+   "num": "01",
+   "title": "Read any market"
+  },
+  {
+   "t": 60.18,
+   "num": "02",
+   "title": "Know the wallet"
+  },
+  {
+   "t": 69.26,
+   "num": "03",
+   "title": "The live picture"
+  },
+  {
+   "t": 93.7,
+   "num": "04",
+   "title": "Receipts"
+  },
+  {
+   "t": 106.54,
+   "num": "05",
+   "title": "The machine learning"
+  }
+ ],
+ "captions": [
+  {
+   "s": -0.06,
+   "e": 1.52,
+   "html": "Before the news breaks,",
+   "words": [
+    {
+     "w": "Before",
+     "s": 0.0,
+     "lit": 0.38,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 0.38,
+     "lit": 0.56,
+     "k": false
+    },
+    {
+     "w": "news",
+     "s": 0.56,
+     "lit": 0.72,
+     "k": false
+    },
+    {
+     "w": "breaks,",
+     "s": 0.72,
+     "lit": 1.37,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 1.52,
+   "e": 2.86,
+   "html": "the money moves.",
+   "words": [
+    {
+     "w": "the",
+     "s": 1.58,
+     "lit": 1.62,
+     "k": false
+    },
+    {
+     "w": "money",
+     "s": 1.62,
+     "lit": 1.82,
+     "k": false
+    },
+    {
+     "w": "moves.",
+     "s": 1.82,
+     "lit": 2.61,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 3.18,
+   "e": 3.74,
+   "html": "April.",
+   "words": [
+    {
+     "w": "April.",
+     "s": 3.24,
+     "lit": 3.61,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 3.98,
+   "e": 4.84,
+   "html": "Brand-new wallets bet",
+   "words": [
+    {
+     "w": "Brand-new",
+     "s": 4.04,
+     "lit": 4.34,
+     "k": false
+    },
+    {
+     "w": "wallets",
+     "s": 4.34,
+     "lit": 4.7,
+     "k": false
+    },
+    {
+     "w": "bet",
+     "s": 4.7,
+     "lit": 5.15,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 4.84,
+   "e": 6.8,
+   "html": "on a <b>US\u2013Iran</b> ceasefire,",
+   "words": [
+    {
+     "w": "on",
+     "s": 4.9,
+     "lit": 5.06,
+     "k": false
+    },
+    {
+     "w": "a",
+     "s": 5.06,
+     "lit": 5.24,
+     "k": false
+    },
+    {
+     "w": "US\u2013Iran",
+     "s": 5.24,
+     "lit": 5.82,
+     "k": true
+    },
+    {
+     "w": "ceasefire,",
+     "s": 5.82,
+     "lit": 6.59,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 6.8,
+   "e": 8.92,
+   "html": "eight hours before it was announced.",
+   "words": [
+    {
+     "w": "eight",
+     "s": 6.86,
+     "lit": 7.0,
+     "k": false
+    },
+    {
+     "w": "hours",
+     "s": 7.0,
+     "lit": 7.42,
+     "k": false
+    },
+    {
+     "w": "before",
+     "s": 7.42,
+     "lit": 7.78,
+     "k": false
+    },
+    {
+     "w": "it",
+     "s": 7.78,
+     "lit": 7.88,
+     "k": false
+    },
+    {
+     "w": "was",
+     "s": 7.88,
+     "lit": 7.98,
+     "k": false
+    },
+    {
+     "w": "announced.",
+     "s": 7.98,
+     "lit": 8.67,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 9.08,
+   "e": 9.92,
+   "html": "February.",
+   "words": [
+    {
+     "w": "February.",
+     "s": 9.14,
+     "lit": 9.71,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 9.92,
+   "e": 12.04,
+   "html": "Fresh accounts made a <b>million</b> dollars,",
+   "words": [
+    {
+     "w": "Fresh",
+     "s": 9.98,
+     "lit": 10.22,
+     "k": false
+    },
+    {
+     "w": "accounts",
+     "s": 10.22,
+     "lit": 10.56,
+     "k": false
+    },
+    {
+     "w": "made",
+     "s": 10.56,
+     "lit": 10.82,
+     "k": false
+    },
+    {
+     "w": "a",
+     "s": 10.82,
+     "lit": 10.98,
+     "k": false
+    },
+    {
+     "w": "million",
+     "s": 10.98,
+     "lit": 11.32,
+     "k": true
+    },
+    {
+     "w": "dollars,",
+     "s": 11.32,
+     "lit": 12.07,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 12.04,
+   "e": 14.06,
+   "html": "hours before the strikes on <b>Iran.</b>",
+   "words": [
+    {
+     "w": "hours",
+     "s": 12.1,
+     "lit": 12.3,
+     "k": false
+    },
+    {
+     "w": "before",
+     "s": 12.3,
+     "lit": 12.72,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 12.72,
+     "lit": 12.86,
+     "k": false
+    },
+    {
+     "w": "strikes",
+     "s": 12.86,
+     "lit": 13.08,
+     "k": false
+    },
+    {
+     "w": "on",
+     "s": 13.08,
+     "lit": 13.28,
+     "k": false
+    },
+    {
+     "w": "Iran.",
+     "s": 13.28,
+     "lit": 13.81,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 14.24,
+   "e": 15.14,
+   "html": "November.",
+   "words": [
+    {
+     "w": "November.",
+     "s": 14.3,
+     "lit": 14.89,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 15.24,
+   "e": 16.34,
+   "html": "<b>Sixteen</b> new wallets",
+   "words": [
+    {
+     "w": "Sixteen",
+     "s": 15.3,
+     "lit": 15.52,
+     "k": true
+    },
+    {
+     "w": "new",
+     "s": 15.52,
+     "lit": 16.0,
+     "k": false
+    },
+    {
+     "w": "wallets",
+     "s": 16.0,
+     "lit": 16.65,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 16.34,
+   "e": 17.38,
+   "html": "turned twenty <b>thousand</b> dollars",
+   "words": [
+    {
+     "w": "turned",
+     "s": 16.4,
+     "lit": 16.64,
+     "k": false
+    },
+    {
+     "w": "twenty",
+     "s": 16.64,
+     "lit": 16.907,
+     "k": false
+    },
+    {
+     "w": "thousand",
+     "s": 16.907,
+     "lit": 17.173,
+     "k": true
+    },
+    {
+     "w": "dollars",
+     "s": 17.173,
+     "lit": 17.69,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 17.38,
+   "e": 19.6,
+   "html": "into three <b>hundred</b> and fifty <b>thousand,</b>",
+   "words": [
+    {
+     "w": "into",
+     "s": 17.44,
+     "lit": 17.96,
+     "k": false
+    },
+    {
+     "w": "three",
+     "s": 17.96,
+     "lit": 18.3,
+     "k": false
+    },
+    {
+     "w": "hundred",
+     "s": 18.3,
+     "lit": 18.64,
+     "k": true
+    },
+    {
+     "w": "and",
+     "s": 18.64,
+     "lit": 18.98,
+     "k": false
+    },
+    {
+     "w": "fifty",
+     "s": 18.98,
+     "lit": 19.32,
+     "k": false
+    },
+    {
+     "w": "thousand,",
+     "s": 19.32,
+     "lit": 19.91,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 19.6,
+   "e": 22.04,
+   "html": "before Jensen Huang's return to <b>Nvidia.</b>",
+   "words": [
+    {
+     "w": "before",
+     "s": 19.66,
+     "lit": 20.2,
+     "k": false
+    },
+    {
+     "w": "Jensen",
+     "s": 20.2,
+     "lit": 20.5,
+     "k": false
+    },
+    {
+     "w": "Huang's",
+     "s": 20.5,
+     "lit": 20.9,
+     "k": false
+    },
+    {
+     "w": "return",
+     "s": 20.9,
+     "lit": 21.14,
+     "k": false
+    },
+    {
+     "w": "to",
+     "s": 21.14,
+     "lit": 21.34,
+     "k": false
+    },
+    {
+     "w": "Nvidia.",
+     "s": 21.34,
+     "lit": 21.85,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 22.04,
+   "e": 23.48,
+   "html": "All on-chain,",
+   "words": [
+    {
+     "w": "All",
+     "s": 22.1,
+     "lit": 22.6,
+     "k": false
+    },
+    {
+     "w": "on-chain,",
+     "s": 22.6,
+     "lit": 23.49,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 23.48,
+   "e": 25.16,
+   "html": "in public, before the news.",
+   "words": [
+    {
+     "w": "in",
+     "s": 23.54,
+     "lit": 23.76,
+     "k": false
+    },
+    {
+     "w": "public,",
+     "s": 23.76,
+     "lit": 24.29,
+     "k": false
+    },
+    {
+     "w": "before",
+     "s": 24.38,
+     "lit": 24.72,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 24.72,
+     "lit": 24.92,
+     "k": false
+    },
+    {
+     "w": "news.",
+     "s": 24.92,
+     "lit": 25.47,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 25.16,
+   "e": 27.34,
+   "html": "Spotted only after.",
+   "words": [
+    {
+     "w": "Spotted",
+     "s": 25.22,
+     "lit": 25.92,
+     "k": false
+    },
+    {
+     "w": "only",
+     "s": 25.92,
+     "lit": 26.36,
+     "k": false
+    },
+    {
+     "w": "after.",
+     "s": 26.36,
+     "lit": 27.09,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 30.44,
+   "e": 31.5,
+   "html": "It reads every trade",
+   "words": [
+    {
+     "w": "It",
+     "s": 30.5,
+     "lit": 30.6,
+     "k": false
+    },
+    {
+     "w": "reads",
+     "s": 30.6,
+     "lit": 30.84,
+     "k": false
+    },
+    {
+     "w": "every",
+     "s": 30.84,
+     "lit": 31.22,
+     "k": false
+    },
+    {
+     "w": "trade",
+     "s": 31.22,
+     "lit": 31.81,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 31.5,
+   "e": 32.78,
+   "html": "on <b>World</b> and <b>Polymarket,</b>",
+   "words": [
+    {
+     "w": "on",
+     "s": 31.56,
+     "lit": 31.76,
+     "k": false
+    },
+    {
+     "w": "World",
+     "s": 31.76,
+     "lit": 32.1,
+     "k": true
+    },
+    {
+     "w": "and",
+     "s": 32.1,
+     "lit": 32.36,
+     "k": false
+    },
+    {
+     "w": "Polymarket,",
+     "s": 32.36,
+     "lit": 33.09,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 32.78,
+   "e": 35.1,
+   "html": "and every perps fill on <b>Jupiter,</b>",
+   "words": [
+    {
+     "w": "and",
+     "s": 32.84,
+     "lit": 33.36,
+     "k": false
+    },
+    {
+     "w": "every",
+     "s": 33.36,
+     "lit": 33.76,
+     "k": false
+    },
+    {
+     "w": "perps",
+     "s": 33.76,
+     "lit": 34.08,
+     "k": false
+    },
+    {
+     "w": "fill",
+     "s": 34.08,
+     "lit": 34.26,
+     "k": false
+    },
+    {
+     "w": "on",
+     "s": 34.26,
+     "lit": 34.5,
+     "k": false
+    },
+    {
+     "w": "Jupiter,",
+     "s": 34.5,
+     "lit": 35.11,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 35.1,
+   "e": 36.64,
+   "html": "<b>Phoenix</b> and <b>Velocity.</b>",
+   "words": [
+    {
+     "w": "Phoenix",
+     "s": 35.16,
+     "lit": 35.59,
+     "k": true
+    },
+    {
+     "w": "and",
+     "s": 35.6,
+     "lit": 36.14,
+     "k": false
+    },
+    {
+     "w": "Velocity.",
+     "s": 36.14,
+     "lit": 36.51,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 36.68,
+   "e": 38.38,
+   "html": "<b>Eighty</b> <b>million</b> trades.",
+   "words": [
+    {
+     "w": "Eighty",
+     "s": 36.74,
+     "lit": 37.0,
+     "k": true
+    },
+    {
+     "w": "million",
+     "s": 37.0,
+     "lit": 37.36,
+     "k": true
+    },
+    {
+     "w": "trades.",
+     "s": 37.36,
+     "lit": 38.15,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 38.38,
+   "e": 40.0,
+   "html": "One and a half <b>million</b> wallets,",
+   "words": [
+    {
+     "w": "One",
+     "s": 38.44,
+     "lit": 38.56,
+     "k": false
+    },
+    {
+     "w": "and",
+     "s": 38.56,
+     "lit": 38.66,
+     "k": false
+    },
+    {
+     "w": "a",
+     "s": 38.66,
+     "lit": 38.78,
+     "k": false
+    },
+    {
+     "w": "half",
+     "s": 38.78,
+     "lit": 38.92,
+     "k": false
+    },
+    {
+     "w": "million",
+     "s": 38.92,
+     "lit": 39.36,
+     "k": true
+    },
+    {
+     "w": "wallets,",
+     "s": 39.36,
+     "lit": 40.03,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 40.0,
+   "e": 41.36,
+   "html": "and their track records.",
+   "words": [
+    {
+     "w": "and",
+     "s": 40.06,
+     "lit": 40.12,
+     "k": false
+    },
+    {
+     "w": "their",
+     "s": 40.12,
+     "lit": 40.24,
+     "k": false
+    },
+    {
+     "w": "track",
+     "s": 40.24,
+     "lit": 40.48,
+     "k": false
+    },
+    {
+     "w": "records.",
+     "s": 40.48,
+     "lit": 41.13,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 41.36,
+   "e": 42.7,
+   "html": "Search any market,",
+   "words": [
+    {
+     "w": "Search",
+     "s": 41.42,
+     "lit": 41.62,
+     "k": false
+    },
+    {
+     "w": "any",
+     "s": 41.62,
+     "lit": 41.98,
+     "k": false
+    },
+    {
+     "w": "market,",
+     "s": 41.98,
+     "lit": 42.63,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 42.7,
+   "e": 43.94,
+   "html": "perps, or wallet.",
+   "words": [
+    {
+     "w": "perps,",
+     "s": 42.76,
+     "lit": 42.98,
+     "k": false
+    },
+    {
+     "w": "or",
+     "s": 42.98,
+     "lit": 43.16,
+     "k": false
+    },
+    {
+     "w": "wallet.",
+     "s": 43.16,
+     "lit": 43.69,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 44.02,
+   "e": 45.3,
+   "html": "<b>Tell</b> reads it for you.",
+   "words": [
+    {
+     "w": "Tell",
+     "s": 44.08,
+     "lit": 44.08,
+     "k": true
+    },
+    {
+     "w": "reads",
+     "s": 44.08,
+     "lit": 44.36,
+     "k": false
+    },
+    {
+     "w": "it",
+     "s": 44.36,
+     "lit": 44.5,
+     "k": false
+    },
+    {
+     "w": "for",
+     "s": 44.5,
+     "lit": 44.68,
+     "k": false
+    },
+    {
+     "w": "you.",
+     "s": 44.68,
+     "lit": 45.21,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 45.3,
+   "e": 47.62,
+   "html": "The flow map shows who's really in it:",
+   "words": [
+    {
+     "w": "The",
+     "s": 45.36,
+     "lit": 45.54,
+     "k": false
+    },
+    {
+     "w": "flow",
+     "s": 45.54,
+     "lit": 45.76,
+     "k": false
+    },
+    {
+     "w": "map",
+     "s": 45.76,
+     "lit": 45.94,
+     "k": false
+    },
+    {
+     "w": "shows",
+     "s": 45.94,
+     "lit": 46.2,
+     "k": false
+    },
+    {
+     "w": "who's",
+     "s": 46.2,
+     "lit": 46.52,
+     "k": false
+    },
+    {
+     "w": "really",
+     "s": 46.52,
+     "lit": 46.84,
+     "k": false
+    },
+    {
+     "w": "in",
+     "s": 46.84,
+     "lit": 47.08,
+     "k": false
+    },
+    {
+     "w": "it:",
+     "s": 47.08,
+     "lit": 47.61,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 47.62,
+   "e": 48.7,
+   "html": "every big wallet,",
+   "words": [
+    {
+     "w": "every",
+     "s": 47.68,
+     "lit": 47.94,
+     "k": false
+    },
+    {
+     "w": "big",
+     "s": 47.94,
+     "lit": 48.18,
+     "k": false
+    },
+    {
+     "w": "wallet,",
+     "s": 48.18,
+     "lit": 48.79,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 48.7,
+   "e": 50.26,
+   "html": "its side, its skill,",
+   "words": [
+    {
+     "w": "its",
+     "s": 48.76,
+     "lit": 48.9,
+     "k": false
+    },
+    {
+     "w": "side,",
+     "s": 48.9,
+     "lit": 49.56,
+     "k": false
+    },
+    {
+     "w": "its",
+     "s": 49.56,
+     "lit": 49.68,
+     "k": false
+    },
+    {
+     "w": "skill,",
+     "s": 49.68,
+     "lit": 50.31,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 50.26,
+   "e": 52.0,
+   "html": "and the wallets it's linked to.",
+   "words": [
+    {
+     "w": "and",
+     "s": 50.32,
+     "lit": 50.5,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 50.5,
+     "lit": 50.62,
+     "k": false
+    },
+    {
+     "w": "wallets",
+     "s": 50.62,
+     "lit": 50.9,
+     "k": false
+    },
+    {
+     "w": "it's",
+     "s": 50.9,
+     "lit": 51.16,
+     "k": false
+    },
+    {
+     "w": "linked",
+     "s": 51.16,
+     "lit": 51.3,
+     "k": false
+    },
+    {
+     "w": "to.",
+     "s": 51.3,
+     "lit": 51.85,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 52.0,
+   "e": 54.28,
+   "html": "When proven wallets and the crowd disagree,",
+   "words": [
+    {
+     "w": "When",
+     "s": 52.06,
+     "lit": 52.26,
+     "k": false
+    },
+    {
+     "w": "proven",
+     "s": 52.26,
+     "lit": 52.6,
+     "k": false
+    },
+    {
+     "w": "wallets",
+     "s": 52.6,
+     "lit": 53.0,
+     "k": false
+    },
+    {
+     "w": "and",
+     "s": 53.0,
+     "lit": 53.14,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 53.14,
+     "lit": 53.24,
+     "k": false
+    },
+    {
+     "w": "crowd",
+     "s": 53.24,
+     "lit": 53.48,
+     "k": false
+    },
+    {
+     "w": "disagree,",
+     "s": 53.48,
+     "lit": 54.19,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 54.28,
+   "e": 55.82,
+   "html": "you see it here first.",
+   "words": [
+    {
+     "w": "you",
+     "s": 54.34,
+     "lit": 54.5,
+     "k": false
+    },
+    {
+     "w": "see",
+     "s": 54.5,
+     "lit": 54.72,
+     "k": false
+    },
+    {
+     "w": "it",
+     "s": 54.72,
+     "lit": 54.84,
+     "k": false
+    },
+    {
+     "w": "here",
+     "s": 54.84,
+     "lit": 55.02,
+     "k": false
+    },
+    {
+     "w": "first.",
+     "s": 55.02,
+     "lit": 55.63,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 55.82,
+   "e": 57.02,
+   "html": "And a <b>machine-learning</b> model",
+   "words": [
+    {
+     "w": "And",
+     "s": 55.88,
+     "lit": 56.08,
+     "k": false
+    },
+    {
+     "w": "a",
+     "s": 56.08,
+     "lit": 56.18,
+     "k": false
+    },
+    {
+     "w": "machine-learning",
+     "s": 56.18,
+     "lit": 56.76,
+     "k": true
+    },
+    {
+     "w": "model",
+     "s": 56.76,
+     "lit": 57.33,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 57.02,
+   "e": 58.76,
+   "html": "watches every market for the hour",
+   "words": [
+    {
+     "w": "watches",
+     "s": 57.08,
+     "lit": 57.42,
+     "k": false
+    },
+    {
+     "w": "every",
+     "s": 57.42,
+     "lit": 57.88,
+     "k": false
+    },
+    {
+     "w": "market",
+     "s": 57.88,
+     "lit": 58.22,
+     "k": false
+    },
+    {
+     "w": "for",
+     "s": 58.22,
+     "lit": 58.44,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 58.44,
+     "lit": 58.58,
+     "k": false
+    },
+    {
+     "w": "hour",
+     "s": 58.58,
+     "lit": 59.07,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 58.76,
+   "e": 60.78,
+   "html": "it stops behaving like itself.",
+   "words": [
+    {
+     "w": "it",
+     "s": 58.82,
+     "lit": 59.0,
+     "k": false
+    },
+    {
+     "w": "stops",
+     "s": 59.0,
+     "lit": 59.24,
+     "k": false
+    },
+    {
+     "w": "behaving",
+     "s": 59.24,
+     "lit": 59.64,
+     "k": false
+    },
+    {
+     "w": "like",
+     "s": 59.64,
+     "lit": 59.88,
+     "k": false
+    },
+    {
+     "w": "itself.",
+     "s": 59.88,
+     "lit": 60.53,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 60.88,
+   "e": 62.88,
+   "html": "Click any wallet to see its record,",
+   "words": [
+    {
+     "w": "Click",
+     "s": 60.94,
+     "lit": 61.14,
+     "k": false
+    },
+    {
+     "w": "any",
+     "s": 61.14,
+     "lit": 61.48,
+     "k": false
+    },
+    {
+     "w": "wallet",
+     "s": 61.48,
+     "lit": 61.8,
+     "k": false
+    },
+    {
+     "w": "to",
+     "s": 61.8,
+     "lit": 61.98,
+     "k": false
+    },
+    {
+     "w": "see",
+     "s": 61.98,
+     "lit": 62.12,
+     "k": false
+    },
+    {
+     "w": "its",
+     "s": 62.12,
+     "lit": 62.26,
+     "k": false
+    },
+    {
+     "w": "record,",
+     "s": 62.26,
+     "lit": 62.87,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 62.88,
+   "e": 64.98,
+   "html": "its edge, the wallets it moves with,",
+   "words": [
+    {
+     "w": "its",
+     "s": 62.94,
+     "lit": 63.04,
+     "k": false
+    },
+    {
+     "w": "edge,",
+     "s": 63.04,
+     "lit": 63.61,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 63.74,
+     "lit": 63.88,
+     "k": false
+    },
+    {
+     "w": "wallets",
+     "s": 63.88,
+     "lit": 64.16,
+     "k": false
+    },
+    {
+     "w": "it",
+     "s": 64.16,
+     "lit": 64.32,
+     "k": false
+    },
+    {
+     "w": "moves",
+     "s": 64.32,
+     "lit": 64.54,
+     "k": false
+    },
+    {
+     "w": "with,",
+     "s": 64.54,
+     "lit": 65.13,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 64.98,
+   "e": 66.62,
+   "html": "what kind of trader it is.",
+   "words": [
+    {
+     "w": "what",
+     "s": 65.04,
+     "lit": 65.3,
+     "k": false
+    },
+    {
+     "w": "kind",
+     "s": 65.3,
+     "lit": 65.46,
+     "k": false
+    },
+    {
+     "w": "of",
+     "s": 65.46,
+     "lit": 65.7,
+     "k": false
+    },
+    {
+     "w": "trader",
+     "s": 65.7,
+     "lit": 65.86,
+     "k": false
+    },
+    {
+     "w": "it",
+     "s": 65.86,
+     "lit": 66.06,
+     "k": false
+    },
+    {
+     "w": "is.",
+     "s": 66.06,
+     "lit": 66.65,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 66.62,
+   "e": 67.74,
+   "html": "Then act on it,",
+   "words": [
+    {
+     "w": "Then",
+     "s": 66.68,
+     "lit": 66.9,
+     "k": false
+    },
+    {
+     "w": "act",
+     "s": 66.9,
+     "lit": 67.22,
+     "k": false
+    },
+    {
+     "w": "on",
+     "s": 67.22,
+     "lit": 67.4,
+     "k": false
+    },
+    {
+     "w": "it,",
+     "s": 67.4,
+     "lit": 67.85,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 67.74,
+   "e": 69.82,
+   "html": "on <b>World,</b> in one click.",
+   "words": [
+    {
+     "w": "on",
+     "s": 67.8,
+     "lit": 67.98,
+     "k": false
+    },
+    {
+     "w": "World,",
+     "s": 67.98,
+     "lit": 68.57,
+     "k": true
+    },
+    {
+     "w": "in",
+     "s": 68.6,
+     "lit": 68.72,
+     "k": false
+    },
+    {
+     "w": "one",
+     "s": 68.72,
+     "lit": 69.04,
+     "k": false
+    },
+    {
+     "w": "click.",
+     "s": 69.04,
+     "lit": 69.61,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 69.82,
+   "e": 72.12,
+   "html": "The dashboard is the live picture:",
+   "words": [
+    {
+     "w": "The",
+     "s": 69.88,
+     "lit": 70.12,
+     "k": false
+    },
+    {
+     "w": "dashboard",
+     "s": 70.12,
+     "lit": 70.42,
+     "k": false
+    },
+    {
+     "w": "is",
+     "s": 70.42,
+     "lit": 70.76,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 70.76,
+     "lit": 70.92,
+     "k": false
+    },
+    {
+     "w": "live",
+     "s": 70.92,
+     "lit": 71.2,
+     "k": false
+    },
+    {
+     "w": "picture:",
+     "s": 71.2,
+     "lit": 71.89,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 72.12,
+   "e": 74.36,
+   "html": "money flowing from top-skill wallets,",
+   "words": [
+    {
+     "w": "money",
+     "s": 72.18,
+     "lit": 72.36,
+     "k": false
+    },
+    {
+     "w": "flowing",
+     "s": 72.36,
+     "lit": 72.68,
+     "k": false
+    },
+    {
+     "w": "from",
+     "s": 72.68,
+     "lit": 73.0,
+     "k": false
+    },
+    {
+     "w": "top-skill",
+     "s": 73.0,
+     "lit": 73.58,
+     "k": false
+    },
+    {
+     "w": "wallets,",
+     "s": 73.58,
+     "lit": 74.27,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 74.36,
+   "e": 75.6,
+   "html": "fresh wallets and the crowd",
+   "words": [
+    {
+     "w": "fresh",
+     "s": 74.42,
+     "lit": 74.58,
+     "k": false
+    },
+    {
+     "w": "wallets",
+     "s": 74.58,
+     "lit": 75.14,
+     "k": false
+    },
+    {
+     "w": "and",
+     "s": 75.14,
+     "lit": 75.24,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 75.24,
+     "lit": 75.36,
+     "k": false
+    },
+    {
+     "w": "crowd",
+     "s": 75.36,
+     "lit": 75.91,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 75.6,
+   "e": 76.96,
+   "html": "into each market,",
+   "words": [
+    {
+     "w": "into",
+     "s": 75.66,
+     "lit": 75.96,
+     "k": false
+    },
+    {
+     "w": "each",
+     "s": 75.96,
+     "lit": 76.28,
+     "k": false
+    },
+    {
+     "w": "market,",
+     "s": 76.28,
+     "lit": 76.95,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 76.96,
+   "e": 79.9,
+   "html": "right now, and every signal as it fires.",
+   "words": [
+    {
+     "w": "right",
+     "s": 77.02,
+     "lit": 77.26,
+     "k": false
+    },
+    {
+     "w": "now,",
+     "s": 77.26,
+     "lit": 77.85,
+     "k": false
+    },
+    {
+     "w": "and",
+     "s": 77.86,
+     "lit": 78.0,
+     "k": false
+    },
+    {
+     "w": "every",
+     "s": 78.0,
+     "lit": 78.44,
+     "k": false
+    },
+    {
+     "w": "signal",
+     "s": 78.44,
+     "lit": 78.78,
+     "k": false
+    },
+    {
+     "w": "as",
+     "s": 78.78,
+     "lit": 79.0,
+     "k": false
+    },
+    {
+     "w": "it",
+     "s": 79.0,
+     "lit": 79.14,
+     "k": false
+    },
+    {
+     "w": "fires.",
+     "s": 79.14,
+     "lit": 79.65,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 79.92,
+   "e": 81.94,
+   "html": "In October <b>2025,</b>",
+   "words": [
+    {
+     "w": "In",
+     "s": 79.98,
+     "lit": 80.28,
+     "k": false
+    },
+    {
+     "w": "October",
+     "s": 80.28,
+     "lit": 80.62,
+     "k": false
+    },
+    {
+     "w": "2025,",
+     "s": 80.62,
+     "lit": 81.75,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 81.94,
+   "e": 83.64,
+   "html": "<b>nineteen</b> <b>billion</b> dollars of leverage",
+   "words": [
+    {
+     "w": "nineteen",
+     "s": 82.0,
+     "lit": 82.4,
+     "k": true
+    },
+    {
+     "w": "billion",
+     "s": 82.4,
+     "lit": 82.88,
+     "k": true
+    },
+    {
+     "w": "dollars",
+     "s": 82.88,
+     "lit": 82.88,
+     "k": false
+    },
+    {
+     "w": "of",
+     "s": 82.88,
+     "lit": 83.42,
+     "k": false
+    },
+    {
+     "w": "leverage",
+     "s": 83.42,
+     "lit": 83.95,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 83.64,
+   "e": 85.58,
+   "html": "was liquidated in one day,",
+   "words": [
+    {
+     "w": "was",
+     "s": 83.7,
+     "lit": 83.9,
+     "k": false
+    },
+    {
+     "w": "liquidated",
+     "s": 83.9,
+     "lit": 84.42,
+     "k": false
+    },
+    {
+     "w": "in",
+     "s": 84.42,
+     "lit": 84.62,
+     "k": false
+    },
+    {
+     "w": "one",
+     "s": 84.62,
+     "lit": 84.92,
+     "k": false
+    },
+    {
+     "w": "day,",
+     "s": 84.92,
+     "lit": 85.53,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 85.58,
+   "e": 88.1,
+   "html": "each forced sale triggering the next.",
+   "words": [
+    {
+     "w": "each",
+     "s": 85.64,
+     "lit": 85.94,
+     "k": false
+    },
+    {
+     "w": "forced",
+     "s": 85.94,
+     "lit": 86.26,
+     "k": false
+    },
+    {
+     "w": "sale",
+     "s": 86.26,
+     "lit": 86.64,
+     "k": false
+    },
+    {
+     "w": "triggering",
+     "s": 86.64,
+     "lit": 86.98,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 86.98,
+     "lit": 87.24,
+     "k": false
+    },
+    {
+     "w": "next.",
+     "s": 87.24,
+     "lit": 87.85,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 88.28,
+   "e": 90.08,
+   "html": "<b>Tell</b> maps where traders get liquidated,",
+   "words": [
+    {
+     "w": "Tell",
+     "s": 88.34,
+     "lit": 88.34,
+     "k": true
+    },
+    {
+     "w": "maps",
+     "s": 88.34,
+     "lit": 88.6,
+     "k": false
+    },
+    {
+     "w": "where",
+     "s": 88.6,
+     "lit": 88.88,
+     "k": false
+    },
+    {
+     "w": "traders",
+     "s": 88.88,
+     "lit": 89.16,
+     "k": false
+    },
+    {
+     "w": "get",
+     "s": 89.16,
+     "lit": 89.38,
+     "k": false
+    },
+    {
+     "w": "liquidated,",
+     "s": 89.38,
+     "lit": 90.17,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 90.08,
+   "e": 91.44,
+   "html": "and a model reads that map",
+   "words": [
+    {
+     "w": "and",
+     "s": 90.14,
+     "lit": 90.34,
+     "k": false
+    },
+    {
+     "w": "a",
+     "s": 90.34,
+     "lit": 90.46,
+     "k": false
+    },
+    {
+     "w": "model",
+     "s": 90.46,
+     "lit": 90.68,
+     "k": false
+    },
+    {
+     "w": "reads",
+     "s": 90.68,
+     "lit": 91.02,
+     "k": false
+    },
+    {
+     "w": "that",
+     "s": 91.02,
+     "lit": 91.24,
+     "k": false
+    },
+    {
+     "w": "map",
+     "s": 91.24,
+     "lit": 91.75,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 91.44,
+   "e": 94.28,
+   "html": "every fifteen minutes to warn of a <b>cascade.</b>",
+   "words": [
+    {
+     "w": "every",
+     "s": 91.5,
+     "lit": 91.92,
+     "k": false
+    },
+    {
+     "w": "fifteen",
+     "s": 91.92,
+     "lit": 92.38,
+     "k": false
+    },
+    {
+     "w": "minutes",
+     "s": 92.38,
+     "lit": 92.68,
+     "k": false
+    },
+    {
+     "w": "to",
+     "s": 92.68,
+     "lit": 92.9,
+     "k": false
+    },
+    {
+     "w": "warn",
+     "s": 92.9,
+     "lit": 93.16,
+     "k": false
+    },
+    {
+     "w": "of",
+     "s": 93.16,
+     "lit": 93.28,
+     "k": false
+    },
+    {
+     "w": "a",
+     "s": 93.28,
+     "lit": 93.38,
+     "k": false
+    },
+    {
+     "w": "cascade.",
+     "s": 93.38,
+     "lit": 94.05,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 94.28,
+   "e": 96.88,
+   "html": "A signal you can edit later is worthless.",
+   "words": [
+    {
+     "w": "A",
+     "s": 94.34,
+     "lit": 94.58,
+     "k": false
+    },
+    {
+     "w": "signal",
+     "s": 94.58,
+     "lit": 94.82,
+     "k": false
+    },
+    {
+     "w": "you",
+     "s": 94.82,
+     "lit": 95.0,
+     "k": false
+    },
+    {
+     "w": "can",
+     "s": 95.0,
+     "lit": 95.12,
+     "k": false
+    },
+    {
+     "w": "edit",
+     "s": 95.12,
+     "lit": 95.34,
+     "k": false
+    },
+    {
+     "w": "later",
+     "s": 95.34,
+     "lit": 95.68,
+     "k": false
+    },
+    {
+     "w": "is",
+     "s": 95.68,
+     "lit": 95.92,
+     "k": false
+    },
+    {
+     "w": "worthless.",
+     "s": 95.92,
+     "lit": 96.63,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 97.04,
+   "e": 98.34,
+   "html": "Every <b>Tell</b> signal is written",
+   "words": [
+    {
+     "w": "Every",
+     "s": 97.1,
+     "lit": 97.42,
+     "k": false
+    },
+    {
+     "w": "Tell",
+     "s": 97.42,
+     "lit": 97.64,
+     "k": true
+    },
+    {
+     "w": "signal",
+     "s": 97.64,
+     "lit": 97.96,
+     "k": false
+    },
+    {
+     "w": "is",
+     "s": 97.96,
+     "lit": 98.18,
+     "k": false
+    },
+    {
+     "w": "written",
+     "s": 98.18,
+     "lit": 98.65,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 98.34,
+   "e": 99.84,
+   "html": "to <b>Solana</b> within a minute,",
+   "words": [
+    {
+     "w": "to",
+     "s": 98.4,
+     "lit": 98.62,
+     "k": false
+    },
+    {
+     "w": "Solana",
+     "s": 98.62,
+     "lit": 98.98,
+     "k": true
+    },
+    {
+     "w": "within",
+     "s": 98.98,
+     "lit": 99.2,
+     "k": false
+    },
+    {
+     "w": "a",
+     "s": 99.2,
+     "lit": 99.42,
+     "k": false
+    },
+    {
+     "w": "minute,",
+     "s": 99.42,
+     "lit": 99.99,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 99.84,
+   "e": 101.58,
+   "html": "before its market resolves,",
+   "words": [
+    {
+     "w": "before",
+     "s": 99.9,
+     "lit": 100.32,
+     "k": false
+    },
+    {
+     "w": "its",
+     "s": 100.32,
+     "lit": 100.54,
+     "k": false
+    },
+    {
+     "w": "market",
+     "s": 100.54,
+     "lit": 100.78,
+     "k": false
+    },
+    {
+     "w": "resolves,",
+     "s": 100.78,
+     "lit": 101.41,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 101.58,
+   "e": 103.14,
+   "html": "then graded in public:",
+   "words": [
+    {
+     "w": "then",
+     "s": 101.64,
+     "lit": 101.82,
+     "k": false
+    },
+    {
+     "w": "graded",
+     "s": 101.82,
+     "lit": 102.14,
+     "k": false
+    },
+    {
+     "w": "in",
+     "s": 102.14,
+     "lit": 102.4,
+     "k": false
+    },
+    {
+     "w": "public:",
+     "s": 102.4,
+     "lit": 102.99,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 103.14,
+   "e": 104.62,
+   "html": "<b>wins</b> and <b>losses.</b>",
+   "words": [
+    {
+     "w": "wins",
+     "s": 103.2,
+     "lit": 103.44,
+     "k": true
+    },
+    {
+     "w": "and",
+     "s": 103.44,
+     "lit": 103.78,
+     "k": false
+    },
+    {
+     "w": "losses.",
+     "s": 103.78,
+     "lit": 104.37,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 104.74,
+   "e": 105.82,
+   "html": "Anyone can check it,",
+   "words": [
+    {
+     "w": "Anyone",
+     "s": 104.8,
+     "lit": 104.98,
+     "k": false
+    },
+    {
+     "w": "can",
+     "s": 104.98,
+     "lit": 105.28,
+     "k": false
+    },
+    {
+     "w": "check",
+     "s": 105.28,
+     "lit": 105.46,
+     "k": false
+    },
+    {
+     "w": "it,",
+     "s": 105.46,
+     "lit": 105.91,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 105.82,
+   "e": 107.14,
+   "html": "right in the browser.",
+   "words": [
+    {
+     "w": "right",
+     "s": 105.88,
+     "lit": 106.08,
+     "k": false
+    },
+    {
+     "w": "in",
+     "s": 106.08,
+     "lit": 106.26,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 106.26,
+     "lit": 106.34,
+     "k": false
+    },
+    {
+     "w": "browser.",
+     "s": 106.34,
+     "lit": 106.89,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 107.28,
+   "e": 109.3,
+   "html": "Underneath <b>Tell</b> is <b>machine</b> learning,",
+   "words": [
+    {
+     "w": "Underneath",
+     "s": 107.34,
+     "lit": 107.76,
+     "k": false
+    },
+    {
+     "w": "Tell",
+     "s": 107.76,
+     "lit": 107.98,
+     "k": true
+    },
+    {
+     "w": "is",
+     "s": 107.98,
+     "lit": 108.24,
+     "k": false
+    },
+    {
+     "w": "machine",
+     "s": 108.24,
+     "lit": 108.62,
+     "k": true
+    },
+    {
+     "w": "learning,",
+     "s": 108.62,
+     "lit": 109.25,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 109.3,
+   "e": 111.2,
+   "html": "trained on <b>Tell's</b> own data:",
+   "words": [
+    {
+     "w": "trained",
+     "s": 109.36,
+     "lit": 109.6,
+     "k": false
+    },
+    {
+     "w": "on",
+     "s": 109.6,
+     "lit": 109.82,
+     "k": false
+    },
+    {
+     "w": "Tell's",
+     "s": 109.82,
+     "lit": 110.2,
+     "k": true
+    },
+    {
+     "w": "own",
+     "s": 110.2,
+     "lit": 110.42,
+     "k": false
+    },
+    {
+     "w": "data:",
+     "s": 110.42,
+     "lit": 111.03,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 111.2,
+   "e": 113.5,
+   "html": "<b>eleven</b> <b>million</b> resolved positions,",
+   "words": [
+    {
+     "w": "eleven",
+     "s": 111.26,
+     "lit": 111.58,
+     "k": true
+    },
+    {
+     "w": "million",
+     "s": 111.58,
+     "lit": 111.98,
+     "k": true
+    },
+    {
+     "w": "resolved",
+     "s": 111.98,
+     "lit": 112.5,
+     "k": false
+    },
+    {
+     "w": "positions,",
+     "s": 112.5,
+     "lit": 113.25,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 113.5,
+   "e": 115.62,
+   "html": "seven <b>hundred</b> <b>thousand</b> perps moments.",
+   "words": [
+    {
+     "w": "seven",
+     "s": 113.56,
+     "lit": 113.887,
+     "k": false
+    },
+    {
+     "w": "hundred",
+     "s": 113.887,
+     "lit": 114.213,
+     "k": true
+    },
+    {
+     "w": "thousand",
+     "s": 114.213,
+     "lit": 114.54,
+     "k": true
+    },
+    {
+     "w": "perps",
+     "s": 114.54,
+     "lit": 114.84,
+     "k": false
+    },
+    {
+     "w": "moments.",
+     "s": 114.84,
+     "lit": 115.37,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 115.7,
+   "e": 116.74,
+   "html": "Every model is tested",
+   "words": [
+    {
+     "w": "Every",
+     "s": 115.76,
+     "lit": 116.04,
+     "k": false
+    },
+    {
+     "w": "model",
+     "s": 116.04,
+     "lit": 116.32,
+     "k": false
+    },
+    {
+     "w": "is",
+     "s": 116.32,
+     "lit": 116.54,
+     "k": false
+    },
+    {
+     "w": "tested",
+     "s": 116.54,
+     "lit": 117.05,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 116.74,
+   "e": 118.68,
+   "html": "on later data it never saw,",
+   "words": [
+    {
+     "w": "on",
+     "s": 116.8,
+     "lit": 117.04,
+     "k": false
+    },
+    {
+     "w": "later",
+     "s": 117.04,
+     "lit": 117.28,
+     "k": false
+    },
+    {
+     "w": "data",
+     "s": 117.28,
+     "lit": 117.62,
+     "k": false
+    },
+    {
+     "w": "it",
+     "s": 117.62,
+     "lit": 117.8,
+     "k": false
+    },
+    {
+     "w": "never",
+     "s": 117.8,
+     "lit": 118.14,
+     "k": false
+    },
+    {
+     "w": "saw,",
+     "s": 118.14,
+     "lit": 118.75,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 118.68,
+   "e": 121.24,
+   "html": "and goes live only if it beats our rules.",
+   "words": [
+    {
+     "w": "and",
+     "s": 118.74,
+     "lit": 118.96,
+     "k": false
+    },
+    {
+     "w": "goes",
+     "s": 118.96,
+     "lit": 119.14,
+     "k": false
+    },
+    {
+     "w": "live",
+     "s": 119.14,
+     "lit": 119.46,
+     "k": false
+    },
+    {
+     "w": "only",
+     "s": 119.46,
+     "lit": 119.84,
+     "k": false
+    },
+    {
+     "w": "if",
+     "s": 119.84,
+     "lit": 120.06,
+     "k": false
+    },
+    {
+     "w": "it",
+     "s": 120.06,
+     "lit": 120.2,
+     "k": false
+    },
+    {
+     "w": "beats",
+     "s": 120.2,
+     "lit": 120.36,
+     "k": false
+    },
+    {
+     "w": "our",
+     "s": 120.36,
+     "lit": 120.54,
+     "k": false
+    },
+    {
+     "w": "rules.",
+     "s": 120.54,
+     "lit": 121.09,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 121.24,
+   "e": 122.3,
+   "html": "Three did.",
+   "words": [
+    {
+     "w": "Three",
+     "s": 121.3,
+     "lit": 121.62,
+     "k": false
+    },
+    {
+     "w": "did.",
+     "s": 121.62,
+     "lit": 122.13,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 122.3,
+   "e": 124.0,
+   "html": "<b>Cascade</b> risk caught three quarters",
+   "words": [
+    {
+     "w": "Cascade",
+     "s": 122.36,
+     "lit": 122.84,
+     "k": true
+    },
+    {
+     "w": "risk",
+     "s": 122.84,
+     "lit": 123.08,
+     "k": false
+    },
+    {
+     "w": "caught",
+     "s": 123.08,
+     "lit": 123.38,
+     "k": false
+    },
+    {
+     "w": "three",
+     "s": 123.38,
+     "lit": 123.78,
+     "k": false
+    },
+    {
+     "w": "quarters",
+     "s": 123.78,
+     "lit": 124.31,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 124.0,
+   "e": 125.32,
+   "html": "of liquidation waves,",
+   "words": [
+    {
+     "w": "of",
+     "s": 124.06,
+     "lit": 124.28,
+     "k": false
+    },
+    {
+     "w": "liquidation",
+     "s": 124.28,
+     "lit": 124.76,
+     "k": false
+    },
+    {
+     "w": "waves,",
+     "s": 124.76,
+     "lit": 125.33,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 125.32,
+   "e": 126.74,
+   "html": "an hour ahead.",
+   "words": [
+    {
+     "w": "an",
+     "s": 125.38,
+     "lit": 125.52,
+     "k": false
+    },
+    {
+     "w": "hour",
+     "s": 125.52,
+     "lit": 125.82,
+     "k": false
+    },
+    {
+     "w": "ahead.",
+     "s": 125.82,
+     "lit": 126.49,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 126.8,
+   "e": 128.74,
+   "html": "<b>Anomaly</b> alerts were followed by big moves",
+   "words": [
+    {
+     "w": "Anomaly",
+     "s": 126.86,
+     "lit": 127.2,
+     "k": true
+    },
+    {
+     "w": "alerts",
+     "s": 127.2,
+     "lit": 127.46,
+     "k": false
+    },
+    {
+     "w": "were",
+     "s": 127.46,
+     "lit": 127.68,
+     "k": false
+    },
+    {
+     "w": "followed",
+     "s": 127.68,
+     "lit": 127.96,
+     "k": false
+    },
+    {
+     "w": "by",
+     "s": 127.96,
+     "lit": 128.14,
+     "k": false
+    },
+    {
+     "w": "big",
+     "s": 128.14,
+     "lit": 128.44,
+     "k": false
+    },
+    {
+     "w": "moves",
+     "s": 128.44,
+     "lit": 129.05,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 128.74,
+   "e": 131.1,
+   "html": "almost five times as often as normal.",
+   "words": [
+    {
+     "w": "almost",
+     "s": 128.8,
+     "lit": 129.1,
+     "k": false
+    },
+    {
+     "w": "five",
+     "s": 129.1,
+     "lit": 129.52,
+     "k": false
+    },
+    {
+     "w": "times",
+     "s": 129.52,
+     "lit": 129.92,
+     "k": false
+    },
+    {
+     "w": "as",
+     "s": 129.92,
+     "lit": 130.04,
+     "k": false
+    },
+    {
+     "w": "often",
+     "s": 130.04,
+     "lit": 130.3,
+     "k": false
+    },
+    {
+     "w": "as",
+     "s": 130.3,
+     "lit": 130.44,
+     "k": false
+    },
+    {
+     "w": "normal.",
+     "s": 130.44,
+     "lit": 131.03,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 131.1,
+   "e": 131.98,
+   "html": "And trader <b>styles,</b>",
+   "words": [
+    {
+     "w": "And",
+     "s": 131.16,
+     "lit": 131.36,
+     "k": false
+    },
+    {
+     "w": "trader",
+     "s": 131.36,
+     "lit": 131.66,
+     "k": false
+    },
+    {
+     "w": "styles,",
+     "s": 131.66,
+     "lit": 132.29,
+     "k": true
+    }
+   ]
+  },
+  {
+   "s": 131.98,
+   "e": 134.66,
+   "html": "across three <b>hundred</b> <b>thousand</b> wallets.",
+   "words": [
+    {
+     "w": "across",
+     "s": 132.04,
+     "lit": 132.58,
+     "k": false
+    },
+    {
+     "w": "three",
+     "s": 132.58,
+     "lit": 132.98,
+     "k": false
+    },
+    {
+     "w": "hundred",
+     "s": 132.98,
+     "lit": 133.38,
+     "k": true
+    },
+    {
+     "w": "thousand",
+     "s": 133.38,
+     "lit": 133.78,
+     "k": true
+    },
+    {
+     "w": "wallets.",
+     "s": 133.78,
+     "lit": 134.41,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 134.7,
+   "e": 136.26,
+   "html": "Two didn't beat the market yet,",
+   "words": [
+    {
+     "w": "Two",
+     "s": 134.76,
+     "lit": 135.06,
+     "k": false
+    },
+    {
+     "w": "didn't",
+     "s": 135.06,
+     "lit": 135.36,
+     "k": false
+    },
+    {
+     "w": "beat",
+     "s": 135.36,
+     "lit": 135.48,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 135.48,
+     "lit": 135.62,
+     "k": false
+    },
+    {
+     "w": "market",
+     "s": 135.62,
+     "lit": 135.86,
+     "k": false
+    },
+    {
+     "w": "yet,",
+     "s": 135.86,
+     "lit": 136.35,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 136.26,
+   "e": 137.14,
+   "html": "so they're off,",
+   "words": [
+    {
+     "w": "so",
+     "s": 136.32,
+     "lit": 136.48,
+     "k": false
+    },
+    {
+     "w": "they're",
+     "s": 136.48,
+     "lit": 136.68,
+     "k": false
+    },
+    {
+     "w": "off,",
+     "s": 136.68,
+     "lit": 137.11,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 137.14,
+   "e": 138.36,
+   "html": "and we say so.",
+   "words": [
+    {
+     "w": "and",
+     "s": 137.2,
+     "lit": 137.26,
+     "k": false
+    },
+    {
+     "w": "we",
+     "s": 137.26,
+     "lit": 137.42,
+     "k": false
+    },
+    {
+     "w": "say",
+     "s": 137.42,
+     "lit": 137.6,
+     "k": false
+    },
+    {
+     "w": "so.",
+     "s": 137.6,
+     "lit": 138.13,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 138.36,
+   "e": 140.0,
+   "html": "This is version one.",
+   "words": [
+    {
+     "w": "This",
+     "s": 138.42,
+     "lit": 138.64,
+     "k": false
+    },
+    {
+     "w": "is",
+     "s": 138.64,
+     "lit": 138.92,
+     "k": false
+    },
+    {
+     "w": "version",
+     "s": 138.92,
+     "lit": 139.1,
+     "k": false
+    },
+    {
+     "w": "one.",
+     "s": 139.1,
+     "lit": 139.75,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 140.02,
+   "e": 141.06,
+   "html": "Every resolved market",
+   "words": [
+    {
+     "w": "Every",
+     "s": 140.08,
+     "lit": 140.36,
+     "k": false
+    },
+    {
+     "w": "resolved",
+     "s": 140.36,
+     "lit": 140.72,
+     "k": false
+    },
+    {
+     "w": "market",
+     "s": 140.72,
+     "lit": 141.37,
+     "k": false
+    }
+   ]
+  },
+  {
+   "s": 141.06,
+   "e": 142.78,
+   "html": "makes the next one sharper.",
+   "words": [
+    {
+     "w": "makes",
+     "s": 141.12,
+     "lit": 141.34,
+     "k": false
+    },
+    {
+     "w": "the",
+     "s": 141.34,
+     "lit": 141.56,
+     "k": false
+    },
+    {
+     "w": "next",
+     "s": 141.56,
+     "lit": 141.78,
+     "k": false
+    },
+    {
+     "w": "one",
+     "s": 141.78,
+     "lit": 141.98,
+     "k": false
+    },
+    {
+     "w": "sharper.",
+     "s": 141.98,
+     "lit": 142.55,
+     "k": false
+    }
+   ]
+  }
+ ]
+}

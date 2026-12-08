@@ -56,7 +56,7 @@ function Stats({ stats }: { stats: HomeData["stats"] | undefined }) {
       {items.map(([v, label], i) => (
         <div key={label} className="flex items-center gap-4">
           {i > 0 && <span aria-hidden className="h-3 w-px bg-line-2" />}
-          <div className="flex items-baseline gap-1.5"><dd className="text-fg-2">{v == null ? "·" : `${int(v)}${v >= 1000 ? "+" : ""}`}</dd><dt>{label}</dt></div>
+          <div data-demo={`stat-${label.split(" ")[0]}`} className="flex items-baseline gap-1.5"><dd className="text-fg-2">{v == null ? "·" : `${int(v)}${v >= 1000 ? "+" : ""}`}</dd><dt>{label}</dt></div>
         </div>
       ))}
     </dl>

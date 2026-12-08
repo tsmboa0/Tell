@@ -1,6 +1,6 @@
 // Methodology: how a score is made (four steps), then the nine models, each with the question it answers, an honest
 // status, and what is live today (real numbers where we have them).
-import { Activity, Database, Fingerprint, GitMerge, Gauge, Layers, Newspaper, Network, Radar, ScanSearch, ShieldCheck, Sparkles, Waves, type LucideIcon } from "lucide-react";
+import { Activity, Check, Database, Fingerprint, GitMerge, Gauge, Layers, Newspaper, Network, Radar, ScanSearch, ShieldCheck, Sparkles, Waves, type LucideIcon } from "lucide-react";
 import { SectionHead } from "./common";
 
 type Status = "live" | "training" | "building" | "next";
@@ -33,6 +33,11 @@ const STATUS: Record<Status, { label: string; dot: string; text: string; bar: st
   next: { label: "Next", dot: "bg-fg-3", text: "text-fg-3", bar: "bg-fg-3/50", w: "14%" },
 };
 
+// what the models learn from (ml/*/results): Tell's own history, judged only on later data they never saw
+const TRAINED: Array<[string, string]> = [
+  ["11.1M", "resolved positions"], ["714k", "perps moments, every 15 min"], ["1.17M", "graded trades"], ["34", "perps markets"],
+];
+
 const STEPS: Array<{ icon: LucideIcon; title: string; text: string }> = [
   { icon: Database, title: "Collect", text: "Every trade on World, Polymarket, Jupiter, Phoenix and Velocity, with the wallet behind it." },
   { icon: ScanSearch, title: "Know the wallet", text: "Track record, funding trail, linked wallets and trading style." },
@@ -45,7 +50,7 @@ export function Models() {
   return (
     <section id="methodology" className="mx-auto max-w-[1240px] px-8 py-24">
       <SectionHead small eyebrow="Methodology" title={<>Nine models. <span className="text-fg-3">Every score explains itself.</span></>}
-        sub="Rules give transparent signals from day one. A model goes live only when it beats them on months it never saw, and we publish the results either way."
+        sub="Rules give transparent signals from day one. A model goes live only when it beats them on later data it never saw, and we publish the results either way."
         right={<div className="flex flex-wrap gap-2">{counts.map(([s, n]) => (
           <span key={s} className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.07] bg-surface/60 px-2.5 py-1 text-[11.5px] text-fg-2"><span className={`size-1.5 rounded-full ${STATUS[s].dot}`} /><span className="num text-fg">{n}</span> {STATUS[s].label.toLowerCase()}</span>
         ))}</div>} />
@@ -65,11 +70,30 @@ export function Models() {
         ))}
       </ol>
 
+      {/* what the models are trained on, and the bar they have to clear */}
+      <div data-demo="trained" className="mb-10 grid items-center gap-6 rounded-2xl border border-accent/20 bg-[linear-gradient(90deg,rgba(45,212,191,0.07),rgba(45,212,191,0.015))] px-6 py-5 lg:grid-cols-[1fr_auto]">
+        <div>
+          <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-accent"><Database className="size-3" aria-hidden />Trained on Tell's own data</div>
+          <dl className="mt-3 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4">
+            {TRAINED.map(([v, l]) => (
+              <div key={l} data-demo={`trained-${l.split(" ")[0]}`}>
+                <dt className="num font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] text-fg">{v}</dt>
+                <dd className="text-[12px] text-fg-3">{l}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <ul className="space-y-2 text-[13px] text-fg-2">
+          <li data-demo="tested-later" className="flex items-center gap-2"><Check className="size-4 text-good" aria-hidden />Tested on later data it never saw</li>
+          <li data-demo="beats-rules" className="flex items-center gap-2"><Check className="size-4 text-good" aria-hidden />Goes live only if it beats the rules</li>
+        </ul>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {MODELS.map((m) => {
           const st = STATUS[m.status];
           return (
-            <article key={m.code} className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-b from-surface/80 to-surface/30 p-5 transition duration-300 hover:border-accent/25 hover:shadow-[0_0_40px_-22px_rgba(45,212,191,0.6)]">
+            <article key={m.code} data-demo={`model-${m.code}`} className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-b from-surface/80 to-surface/30 p-5 transition duration-300 hover:border-accent/25 hover:shadow-[0_0_40px_-22px_rgba(45,212,191,0.6)]">
               <div className="flex items-start justify-between">
                 <span className="grid size-10 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-fg-2 transition group-hover:border-accent/30 group-hover:text-accent"><m.icon className="size-[18px]" strokeWidth={1.8} /></span>
                 <span className={`inline-flex items-center gap-1.5 text-[10.5px] font-medium uppercase tracking-[0.12em] ${st.text}`}><span className={`size-1.5 rounded-full ${st.dot} ${m.status === "live" ? "animate-pulse" : ""}`} />{st.label}</span>

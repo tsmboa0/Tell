@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- The website, always inside a browser window (so viewers know it's the real product). Plays a recording from
+     ../out/v4/raw/<shot>.mp4 and moves the camera to each highlighted element as it lights up (<shot>.json, written by
+     shots.mjs). ?shot=tour also types tellanalytics.xyz into the address bar before the first page loads.
+     Deterministic: window.render(t), t = voice-over time (seconds). -->
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: "Inter"; src: url(../graphics/fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #06080B; -webkit-font-smoothing: antialiased; font-family: "Inter", sans-serif; }
+  #bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(45, 212, 191, 0.10), transparent 70%), radial-gradient(ellipse 80% 70% at 50% 120%, rgba(96, 165, 250, 0.06), transparent 60%), #06080B; }
+  #cam { position: absolute; inset: 0; transform-origin: 0 0; }
+  #win { position: absolute; left: 40px; top: 19px; width: 1200px; height: 682px; border-radius: 14px; overflow: hidden; background: #0B0F14;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 120px -40px rgba(45, 212, 191, 0.25); }
+  #bar { position: absolute; left: 0; top: 0; right: 0; height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #141A22; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .dots { display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .nav { display: flex; gap: 14px; color: #6B7686; font-size: 15px; }
+  #addr { flex: 1; height: 30px; border-radius: 9px; background: #0B0F14; border: 1px solid rgba(255, 255, 255, 0.07); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #C9D1DA; font-size: 13.5px; position: relative; overflow: hidden; }
+  #addr.focus { border-color: rgba(45, 212, 191, 0.55); box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14); }
+  #addr .lock { color: #7D8A99; font-size: 12px; }
+  #addr .path { color: #7D8A99; }
+  #caret { display: inline-block; width: 1.5px; height: 16px; background: #2DD4BF; margin-left: 1px; vertical-align: middle; }
+  #load { position: absolute; left: 0; bottom: 0; height: 2px; background: #2DD4BF; width: 0; box-shadow: 0 0 8px rgba(45, 212, 191, 0.8); }
+  #content { position: absolute; left: 0; top: 44px; width: 1200px; height: 638px; background: #0B0F14; overflow: hidden; }
+  #content video { position: absolute; left: 0; top: 0; width: 1200px; height: 638px; object-fit: cover; }
+  #content #v2 { opacity: 0; }
+  #newtab { position: absolute; inset: 0; display: grid; place-items: center; color: #3A4452; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="cam">
+  <div id="win">
+    <div id="bar">
+      <div class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
+      <div class="nav"><span>←</span><span>→</span><span>↻</span></div>
+      <div id="addr"><span class="lock">🔒</span><span id="host"></span><span class="path" id="path"></span><span id="caret"></span><div id="load"></div></div>
+    </div>
+    <div id="content"><div id="newtab"></div><video id="v" muted playsinline preload="auto"></video><video id="v2" muted playsinline preload="auto"></video></div>
+  </div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search); const SHOT = Q.get("shot") || "tour";
+const URL_TEXT = "tellanalytics.xyz";
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => { x = clamp01(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const WIN = { x: 40, y: 19, w: 1200, h: 682 }, CONTENT = { x: 40, y: 63, w: 1200, h: 638 };
+const VW = 1280, VH = 680;   // the recording's viewport (CSS px)
+let META, KEYS = [], ANCH = [], SKIPS = [];
+const DISSOLVE = 0.25;
+// voice-over time <-> recording time: the take plays at normal speed, and each stretch the recorder marked as a cut
+// (waiting for a page to load, typing an id) is jumped over, with a short dissolve.
+function recAt(vo) { let i = 0; while (i < ANCH.length - 2 && ANCH[i + 1][0] <= vo) i++; const [v0, r0] = ANCH[i], [v1, r1] = ANCH[i + 1] || [v0 + 1, r0 + 1];
+  return r0 + (vo - v0) * (r1 - r0) / Math.max(1e-6, v1 - v0); }
+function voAt(rec) { let i = 0; while (i < ANCH.length - 2 && ANCH[i + 1][1] <= rec) i++; const [v0, r0] = ANCH[i], [v1, r1] = ANCH[i + 1] || [v0 + 1, r0 + 1];
+  return v0 + (rec - r0) * (v1 - v0) / Math.max(1e-6, r1 - r0); }
+
+async function build() {
+  META = await (await fetch(`../out/v4/raw/${SHOT}.json`)).json();
+  const v = $("v"); v.src = `../out/v4/raw/${SHOT}.mp4`;
+  const v2 = $("v2"); v2.src = v.src;
+  await Promise.all([v, v2].map((x) => new Promise((r) => { x.addEventListener("loadeddata", r, { once: true }); x.load(); })));
+  // the time map (see recAt): anchors [voice-over time, recording time]
+  let drift = 0, open = null; ANCH = [[META.vo0, 0]]; SKIPS = [];
+  for (const e of META.events) {
+    const vo = META.vo0 + e.t - drift;
+    if (e.kind === "skip-start") { if (vo > ANCH.at(-1)[0] + 0.01) ANCH.push([vo, e.t]); open = { vo, t: e.t }; }
+    else if (e.kind === "skip-end" && open) { ANCH.push([open.vo + 0.001, e.t]); drift = e.t - (open.vo - META.vo0); SKIPS.push(open); open = null; }
+  }
+  ANCH.push([META.vo0 + 1e4, 1e4 + drift]);
+  // camera keyframes from the highlights (at the time they appear on screen): move in, hold, ease back out
+  const hls = META.events.filter((e) => e.kind === "hl").map((e) => ({ ...e, T: voAt(e.t) }));
+  // poses: wide, then for each highlight: hold where we are, move in (0.7 s), stay, and ease back out if nothing follows soon
+  const WIDE = { cx: 640, cy: 360, s: 1 }; KEYS = [{ T: -1e9, ...WIDE }]; let pose = WIDE;
+  // a zoomed view never shows past the window's edges
+  const inWin = (p) => { if (p.s <= 1) return p; const hw = 640 / p.s, hh = 360 / p.s;
+    const fit = (c, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.min(Math.max(c, lo), hi));
+    return { ...p, cx: fit(p.cx, WIN.x + hw, WIN.x + WIN.w - hw), cy: fit(p.cy, WIN.y + hh, WIN.y + WIN.h - hh) }; };
+  // the tour opens close on the address bar while the address is typed, then pulls back as the page loads
+  if (SHOT === "tour") { const INTRO = { cx: 360, cy: 101, s: 2.0 }; KEYS = [{ T: -1e9, ...INTRO }, { T: META.vo0 - 0.3, ...INTRO }, { T: META.vo0 + 0.9, ...WIDE }]; }
+  hls.forEach((e, i) => {
+    const sx = CONTENT.w / VW, sy = CONTENT.h / VH;
+    const bx = CONTENT.x + (e.box.x + e.box.w / 2) * sx, by = CONTENT.y + (e.box.y + e.box.h / 2) * sy;
+    const fit = Math.min(1280 * 0.62 / Math.max(1, e.box.w * sx), 720 * 0.55 / Math.max(1, e.box.h * sy));
+    const s = e.force ? e.zoom : Math.max(1, Math.min(e.zoom, fit)); const to = inWin({ cx: bx, cy: by, s });
+    const start = Math.max(e.T - 0.2, KEYS.at(-1).T + 0.05), end = e.T + e.hold;
+    KEYS.push({ T: start, ...pose }, { T: start + 0.7, ...to }, { T: end, ...to }); pose = to;
+    const next = hls[i + 1];
+    if (!next || next.T - 0.2 > end + 1.0) { KEYS.push({ T: end + 0.9, ...WIDE }); pose = WIDE; }
+  });
+  window.ready = true;
+}
+
+function camAt(t) {
+  let i = 0; while (i < KEYS.length - 1 && KEYS[i + 1].T <= t) i++;
+  const k0 = KEYS[i], k1 = KEYS[i + 1] || k0;
+  const p = k1 === k0 ? 0 : ease((t - k0.T) / Math.max(0.001, k1.T - k0.T));
+  return { cx: k0.cx + (k1.cx - k0.cx) * p, cy: k0.cy + (k1.cy - k0.cy) * p, s: k0.s + (k1.s - k0.s) * p };
+}
+
+window.render = async (t) => {
+  if (!window.ready) return;
+  const v = $("v"); const local = t < META.vo0 ? t - META.vo0 : recAt(t);
+  // the address bar: typed before the first load (tour), then the page's host
+  const typing = SHOT === "tour" ? { start: META.vo0 - 1.55, end: META.vo0 - 0.35 } : null;
+  if (typing && t < META.vo0) {
+    const n = Math.round(URL_TEXT.length * clamp01((t - typing.start) / (typing.end - typing.start)));
+    $("host").textContent = URL_TEXT.slice(0, n); $("path").textContent = ""; $("addr").classList.toggle("focus", true);
+    $("caret").style.opacity = (Math.floor(t * 2.2) % 2 === 0 || t < typing.end) ? 1 : 0;
+    $("load").style.width = t > typing.end + 0.1 ? `${Math.min(100, (t - typing.end - 0.1) * 260)}%` : "0";
+    $("newtab").style.display = "grid"; v.style.opacity = 0;
+  } else {
+    $("host").textContent = URL_TEXT; $("addr").classList.remove("focus"); $("caret").style.opacity = 0;
+    const url = META.events.filter((e) => e.kind === "url" && voAt(e.t) <= t).at(-1);
+    $("path").textContent = url ? decodeURIComponent(url.path).replace(/^\/$/, "") : "";
+    $("load").style.width = typing && local < 0.5 ? `${Math.min(100, 30 + local * 140)}%` : "0";
+    $("load").style.opacity = typing && local < 0.9 ? 1 - clamp01((local - 0.5) / 0.4) : 0;
+    $("newtab").style.display = "none"; v.style.opacity = 1;
+    const target = Math.max(0, Math.min(local, (META.dur || v.duration) - 0.04));
+    const seek = async (x, to) => { if (Math.abs(x.currentTime - to) > 0.001) { x.currentTime = to; await new Promise((r) => x.addEventListener("seeked", r, { once: true })); } };
+    // across a cut: the last frame before it dissolves into the first frame after it
+    const sk = SKIPS.find((k) => t >= k.vo && t < k.vo + DISSOLVE); const v2 = $("v2");
+    await Promise.all([seek(v, target), sk ? seek(v2, Math.max(0, sk.t - 0.034)) : null]);
+    v2.style.opacity = sk ? 1 - ease((t - sk.vo) / DISSOLVE) : 0;
+  }
+  const c = camAt(t);
+  $("cam").style.transform = `translate(${640 - c.cx * c.s}px, ${360 - c.cy * c.s}px) scale(${c.s})`;
+};
+build();
+</script></body></html>

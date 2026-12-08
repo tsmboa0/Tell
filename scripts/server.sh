@@ -30,7 +30,8 @@ case "${1:-status}" in
     # the web app is built here (fast, no dev dependencies needed on the server) and shipped as static files
     (cd "$ROOT" && pnpm --filter @tell/web build >/dev/null) || { echo "web build failed"; exit 1; }
     rsync -az --delete --exclude node_modules --exclude '.env' --exclude 'keys/' --exclude 'logs/' --exclude 'infra/data/' \
-      --exclude '.turbo' --exclude '.git' -e "ssh -i $KEY -o IdentitiesOnly=yes -o BatchMode=yes" "$ROOT/" "$HOST:tell/app/"
+      --exclude '.turbo' --exclude '.git' \
+      --exclude '/docs/demo/out/' --exclude '/docs/demo/ref/' --exclude '/ml/.venv/' -e "ssh -i $KEY -o IdentitiesOnly=yes -o BatchMode=yes" "$ROOT/" "$HOST:tell/app/"
     ONLY="${2:+--only $2}"   # long-running history jobs restart from saved progress, but don't bounce them needlessly
     remote "pnpm install --frozen-lockfile 2>&1 | tail -1 && npx tsx --env-file=.env packages/db/migrate.ts && pm2 startOrReload deploy/pm2.config.cjs --update-env $ONLY 2>&1 | tail -3 && pm2 save >/dev/null" ;;
   restart)

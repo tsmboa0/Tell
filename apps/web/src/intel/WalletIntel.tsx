@@ -87,7 +87,7 @@ function WalletHeader({ d, tab, perps }: { d: WalletIntel; tab: Tab; perps?: Wal
             {d.venues.map((v) => <span key={v} className="inline-flex h-6 items-center rounded-md border border-white/[0.08] bg-white/[0.03] px-2 text-[10.5px] font-medium uppercase tracking-[0.14em] text-fg-3">{VENUE_PM[v] ?? v}</span>)}
           </div>
           <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3">
-            <span className={`num text-[30px] font-semibold leading-none tracking-tight ${pnlVal != null ? (pnlVal >= 0 ? "text-good" : "text-crit") : "text-fg"}`}>{bigText}</span>
+            <span data-demo="wallet-pnl" className={`num text-[30px] font-semibold leading-none tracking-tight ${pnlVal != null ? (pnlVal >= 0 ? "text-good" : "text-crit") : "text-fg"}`}>{bigText}</span>
             <span className="text-[13px] text-fg-3">{caption}</span>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -102,8 +102,8 @@ function WalletHeader({ d, tab, perps }: { d: WalletIntel; tab: Tab; perps?: Wal
             ) : (
               <>
             {d.read?.skill_pct != null && <Pill tone="accent"><BadgeCheck className="size-3.5" /><span className="font-medium">{topText(d.read.skill_pct)}</span> trader</Pill>}
-            {d.read?.win_rate != null && <Pill title="Share of resolved positions that won"><span className="num text-fg">{pct(d.read.win_rate)}</span> won · {d.read.resolved} resolved</Pill>}
-            {d.read?.edge != null && <Pill title="Average edge per dollar: the share that won minus the price paid"><span className="num text-fg">{cents1(d.read.edge)}</span> avg edge</Pill>}
+            {d.read?.win_rate != null && <Pill demo="wallet-won" title="Share of resolved positions that won"><span className="num text-fg">{pct(d.read.win_rate)}</span> won · {d.read.resolved} resolved</Pill>}
+            {d.read?.edge != null && <Pill demo="wallet-edge" title="Average edge per dollar: the share that won minus the price paid"><span className="num text-fg">{cents1(d.read.edge)}</span> avg edge</Pill>}
             <Pill><span className="num text-fg">{d.activity.open}</span> open position{d.activity.open === 1 ? "" : "s"}</Pill>
             {d.read?.style.model && (
               <ModelPill icon={<Sparkles className="size-3.5" />} label="Style" value={d.read.style.model} level="normal" model="style-v1"
@@ -112,7 +112,7 @@ function WalletHeader({ d, tab, perps }: { d: WalletIntel; tab: Tab; perps?: Wal
               </ModelPill>
             )}
             {d.activity.perp_markets > 0 && <Pill><span className="num text-fg">{usd(d.activity.perp_volume)}</span> perps volume</Pill>}
-            {d.entity && <Pill tone="accent" title="Wallets we believe share an owner"><span className="num">{d.entity.size}</span> linked wallets</Pill>}
+            {d.entity && <Pill demo="wallet-linked" tone="accent" title="Wallets we believe share an owner"><span className="num">{d.entity.size}</span> linked wallets</Pill>}
               </>
             )}
           </div>

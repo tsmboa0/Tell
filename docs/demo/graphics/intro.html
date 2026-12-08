@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- The brand beat after the cold open: the Tell mark, then what Tell is. Deterministic: window.render(t), about 5 s. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .logo { display: flex; align-items: center; gap: 16px; }
+  .logo span { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 72px; letter-spacing: -0.04em; color: var(--fg); }
+  .what { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 36px; letter-spacing: -0.02em; color: var(--fg); margin-top: 34px; }
+  .what em { font-style: normal; color: var(--accent); }
+  .why { font-size: 21px; color: var(--fg-2); margin-top: 14px; }
+  .halo { position: absolute; left: 50%; top: 46%; width: 820px; height: 820px; margin: -410px 0 0 -410px; border-radius: 50%; background: radial-gradient(circle, rgba(45, 212, 191, 0.12), transparent 62%); }
+</style></head>
+<body><div class="stage"><div class="glow"></div><div class="grid"></div><div class="halo" id="halo"></div>
+  <div class="center">
+    <div class="logo"><svg viewBox="0 0 32 32" width="80" height="80"><path id="stem" d="M14 5.5h13v5h-8v17h-5z" fill="#E6EBF0"/><circle id="dot" cx="7.5" cy="8" r="3.5" fill="#2DD4BF"/></svg><span id="word">tell</span></div>
+    <div class="what" id="what">Intelligence for Solana's <em>prediction markets</em> and <em>perps</em>.</div>
+    <div class="why" id="why">See who's moving, while it still matters.</div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const show = (el, t, at, dy = 10, d = 0.6) => { const k = ease((t - at) / d); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+window.render = (t) => {
+  $("dot").setAttribute("r", (3.5 * ease(t / 0.45)).toFixed(3));
+  const ks = ease((t - 0.2) / 0.55); $("stem").style.opacity = ks; $("stem").style.transform = `translateY(${(1 - ks) * 3}px)`;
+  show($("word"), t, 0.35, 0, 0.55); show($("what"), t, 0.8); show($("why"), t, 2.6, 8);
+  $("halo").style.transform = `scale(${0.88 + 0.12 * ease(t / 2) + 0.015 * Math.sin(t * 1.4)})`;
+};
+window.render(0);
+</script></body></html>

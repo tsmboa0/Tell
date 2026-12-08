@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Closing card: the Tell mark draws in, "Every market has a tell.", the URL. Deterministic: window.render(t), about 6 s. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .logo { display: flex; align-items: center; gap: 18px; }
+  .logo span { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 84px; letter-spacing: -0.04em; color: var(--fg); }
+  .line { font-family: "Space Grotesk", sans-serif; font-weight: 400; font-size: 40px; letter-spacing: -0.02em; color: var(--fg); margin-top: 34px; }
+  .line em { font-style: normal; color: var(--accent); text-shadow: 0 0 40px rgba(45, 212, 191, 0.45); }
+  .url { font-family: "JetBrains Mono", monospace; font-size: 18px; letter-spacing: 0.12em; color: var(--fg-2); margin-top: 30px; padding: 10px 18px; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 999px; background: rgba(45, 212, 191, 0.06); }
+  .halo { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(45, 212, 191, 0.13), transparent 62%); }
+  .venues { position: absolute; bottom: 52px; left: 0; right: 0; text-align: center; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3); font-family: "JetBrains Mono", monospace; }
+</style></head>
+<body><div class="stage">
+  <div class="glow"></div><div class="grid"></div><div class="halo" id="halo"></div>
+  <div class="center">
+    <div class="logo" id="logo"><svg viewBox="0 0 32 32" width="92" height="92"><path id="stem" d="M14 5.5h13v5h-8v17h-5z" fill="#E6EBF0"/><circle id="dot" cx="7.5" cy="8" r="3.5" fill="#2DD4BF"/></svg><span id="word">tell</span></div>
+    <div class="line" id="line">Every market has a <em>tell.</em></div>
+    <div class="url" id="url">tellanalytics.xyz</div>
+  </div>
+  <div class="venues" id="venues">World · Polymarket · Jupiter · Phoenix · Velocity · on Solana</div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const show = (el, t, at, dy = 10, dur = 0.6) => { const k = ease((t - at) / dur); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+window.render = (t) => {
+  const kd = ease(t / 0.5); $("dot").setAttribute("r", (3.5 * kd).toFixed(3));
+  const ks = ease((t - 0.25) / 0.6); $("stem").style.opacity = ks; $("stem").style.transform = `translateY(${(1 - ks) * 3}px)`;
+  show($("word"), t, 0.45, 0, 0.6);
+  show($("line"), t, 1.0); show($("url"), t, 1.6, 8); show($("venues"), t, 2.1, 6);
+  $("halo").style.transform = `scale(${0.85 + 0.15 * ease(t / 2.5) + 0.02 * Math.sin(t * 1.3)})`; $("halo").style.opacity = 0.6 + 0.4 * ease(t / 1.5);
+};
+window.render(0);
+</script></body></html>

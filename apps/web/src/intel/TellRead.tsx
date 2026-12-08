@@ -124,7 +124,7 @@ export function TellRead({ d, focus, onFocus, locked }: { d: MarketIntel; focus:
           </ol>
 
           {/* the destination: signal strength of the outcome Tell selects */}
-          <div className={`w-full shrink-0 rounded-xl border px-3.5 py-3 transition-colors duration-700 xl:w-[250px] ${doneAll ? "border-accent/20 bg-white/[0.02]" : "border-white/[0.05]"}`}>
+          <div data-demo="read-result" className={`w-full shrink-0 rounded-xl border px-3.5 py-3 transition-colors duration-700 xl:w-[250px] ${doneAll ? "border-accent/20 bg-white/[0.02]" : "border-white/[0.05]"}`}>
             {locked ? (
               <div className="flex items-center gap-3">
                 <div className="grid size-12 place-items-center rounded-full border border-white/10"><Lock className="size-4 text-fg-3" /></div>

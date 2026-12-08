@@ -35,3 +35,6 @@ logs/
 /world-market-links.txt
 /ml/data/
 /ml/.venv/
+/docs/demo/out/
+/docs/demo/ref/
+/docs/demo/evidence/

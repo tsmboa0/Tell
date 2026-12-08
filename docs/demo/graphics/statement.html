@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- The line that closes the cold open. Deterministic: window.render(t), about 6 s. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .a { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 64px; letter-spacing: -0.03em; color: var(--fg); }
+  .b { font-family: "Space Grotesk", sans-serif; font-weight: 400; font-size: 30px; letter-spacing: -0.015em; color: var(--fg-2); margin-top: 22px; }
+  .b em { font-style: normal; color: var(--accent); }
+</style></head>
+<body><div class="stage"><div class="glow" id="glow"></div><div class="grid"></div>
+  <div class="center"><div class="a" id="a">Someone always knows first.</div><div class="b" id="b">By the time the price moves, they've <em>already been paid.</em></div></div>
+</div>
+<script>
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const show = (el, t, at, dy = 12) => { const k = ease((t - at) / 0.7); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; el.style.filter = `blur(${(1 - k) * 6}px)`; };
+window.render = (t) => { show(document.getElementById("a"), t, 0.1); show(document.getElementById("b"), t, 2.4); document.getElementById("glow").style.transform = `scale(${1 + t * 0.008})`; };
+window.render(0);
+</script></body></html>

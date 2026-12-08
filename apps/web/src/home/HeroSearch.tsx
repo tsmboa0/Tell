@@ -212,7 +212,8 @@ export function HeroSearch({ trending }: { trending: Trending | undefined }) {
         <div id="hero-suggest" role="listbox" aria-label="Suggestions" onMouseDown={(e) => e.preventDefault()}
           style={{ position: "fixed", left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width }}
           className={`z-[70] overflow-hidden border border-white/10 bg-[#0c1219] text-left shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)] ${rect.attached ? "rounded-b-[18px] border-t-white/[0.06]" : "slide-in rounded-2xl"}`}>
-          {!sug && search.isFetching ? (
+          {/* still searching (the debounce hasn't fired yet, or the request is in flight): never "No matches" before an answer */}
+          {!picks.length && (dq !== q.trim() || search.isFetching) ? (
             <div className="space-y-2 p-3">{[0, 1, 2].map((i) => <div key={i} className="flex items-center gap-3 p-1.5"><span className="skeleton size-9 rounded-[10px]" /><span className="skeleton h-3.5 flex-1 rounded" /></div>)}</div>
           ) : !picks.length ? (
             <div className="px-5 py-6 text-[13.5px] text-fg-3">No matches for “{q.trim()}”. Try a market question, a ticker like <span className="text-fg-2">SOL</span>, or paste a wallet address.</div>

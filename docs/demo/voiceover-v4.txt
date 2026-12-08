@@ -1,0 +1,34 @@
+Before the news breaks, the money moves.
+April. Brand-new wallets bet on a US–Iran ceasefire, eight hours before it was announced.
+February. Fresh accounts made a million dollars, hours before the strikes on Iran.
+November. Sixteen new wallets turned twenty thousand dollars into three hundred and fifty thousand, before Jensen Huang's return to Nvidia.
+All on-chain, in public, before the news. Spotted only after.
+
+So we built Tell, to read them as they land.
+It reads every trade on World and Polymarket, and every perps fill on Jupiter, Phoenix and Velocity. Eighty million trades. One and a half million wallets, and their track records.
+
+Search any market, perps, or wallet. Tell reads it for you.
+The flow map shows who's really in it: every big wallet, its side, its skill, and the wallets it's linked to.
+When proven wallets and the crowd disagree, you see it here first.
+And a machine-learning model watches every market for the hour it stops behaving like itself.
+
+Click any wallet to see its record, its edge, the wallets it moves with, what kind of trader it is.
+Then act on it, on World, in one click.
+
+The dashboard is the live picture: money flowing from top-skill wallets, fresh wallets and the crowd into each market, right now, and every signal as it fires.
+
+In October 2025, nineteen billion dollars of leverage was liquidated in one day, each forced sale triggering the next.
+Tell maps where traders get liquidated, and a model reads that map every fifteen minutes to warn of a cascade.
+
+A signal you can edit later is worthless.
+Every Tell signal is written to Solana within a minute, before its market resolves, then graded in public: wins and losses.
+Anyone can check it, right in the browser.
+
+Underneath Tell is machine learning, trained on Tell's own data: eleven million resolved positions, seven hundred thousand perps moments.
+Every model is tested on later data it never saw, and goes live only if it beats our rules.
+Three did. Cascade risk caught three quarters of liquidation waves, an hour ahead. Anomaly alerts were followed by big moves almost five times as often as normal. And trader styles, across three hundred thousand wallets.
+Two didn't beat the market yet, so they're off, and we say so.
+This is version one. Every resolved market makes the next one sharper.
+
+The next time something big happens, someone will move first. This time, you'll see it.
+Tell. Every market has a tell. tell analytics dot x y z

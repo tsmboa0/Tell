@@ -129,7 +129,7 @@ function WalletNodeCard({ b, world }: { b: Bubble; world?: WorldLinkT | null }) 
           ["Age", b.age_days == null ? "–" : b.age_days < 1 ? "<1d" : `${Math.round(b.age_days)}d`, b.fresh ? "text-heat-2" : ""],
           ["Trades", String(b.trades), ""],
         ] as Array<[string, string, string]>).map(([k, v, tone]) => (
-          <div key={k}><div className="text-[9.5px] uppercase tracking-[0.12em] text-fg-3">{k}</div><div className={`num mt-0.5 text-[12px] font-semibold text-fg ${tone}`}>{v}</div></div>
+          <div key={k} data-demo={`node-${k.toLowerCase().replace(/[^a-z]+/g, "")}`}><div className="text-[9.5px] uppercase tracking-[0.12em] text-fg-3">{k}</div><div className={`num mt-0.5 text-[12px] font-semibold text-fg ${tone}`}>{v}</div></div>
         ))}
       </div>
       {(b.signal || b.early || b.group != null) && (
@@ -171,10 +171,10 @@ function VenueLogo({ venue, image, title }: { venue: "world" | "polymarket" | "b
   );
 }
 
-export function Pill({ children, onClick, tone = "default", title }: { children: ReactNode; onClick?: () => void; tone?: "default" | "accent"; title?: string }) {
+export function Pill({ children, onClick, tone = "default", title, demo }: { children: ReactNode; onClick?: () => void; tone?: "default" | "accent"; title?: string; demo?: string }) {
   const cls = `inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] transition ${tone === "accent"
     ? "border-accent/40 bg-accent/10 text-accent hover:bg-accent/20" : "border-white/[0.08] bg-white/[0.03] text-fg-2"}`;
-  return onClick ? <button onClick={onClick} title={title} className={`${cls} cursor-pointer`}>{children}</button> : <span title={title} className={cls}>{children}</span>;
+  return onClick ? <button onClick={onClick} title={title} data-demo={demo} className={`${cls} cursor-pointer`}>{children}</button> : <span title={title} data-demo={demo} className={cls}>{children}</span>;
 }
 
 export function HeaderAction({ icon, children, onClick, href, active }: { icon: ReactNode; children: ReactNode; onClick?: () => void; href?: string; active?: boolean }) {
@@ -546,7 +546,7 @@ export function MarketView({ d, locked, setFocus, onPrefetch = () => {}, switchi
                     renderCard={(n) => { const b = d.bubbles!.nodes.find((x) => x.wallet === n.id); return b ? <WalletNodeCard b={b} world={focus.world} /> : null; }} />
                 : <div className="grid h-[540px] place-items-center"><Empty title="No open positions yet" /></div>}
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[0.05] px-5 py-3 text-[11px] text-fg-3">
+            <div data-demo="flow-legend" className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[0.05] px-5 py-3 text-[11px] text-fg-3">
               <span><span className="mr-1.5 inline-block h-0.5 w-4 rounded bg-yes align-middle" />money on YES</span>
               <span><span className="mr-1.5 inline-block h-0.5 w-4 rounded bg-no align-middle" />money on NO</span>
               <span><span className="mr-1.5 inline-block size-2 rounded-full bg-accent align-middle" />top-10% trader</span>

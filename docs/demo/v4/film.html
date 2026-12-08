@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- The whole v4 film on one timeline (timeline.json): each scene is a same-origin frame rendered at its own clock,
+     crossfaded into the next, with chapter cards and word-timed captions on top. Deterministic: window.render(t). -->
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: "Inter"; src: url(../graphics/fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Space Grotesk"; src: url(../graphics/fonts/space-grotesk.woff2) format("woff2"); font-weight: 300 700; }
+  @font-face { font-family: "JetBrains Mono"; src: url(../graphics/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #06080B; -webkit-font-smoothing: antialiased; }
+  iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; opacity: 0; }
+  #chap { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
+    background: radial-gradient(ellipse 50% 45% at 50% 50%, rgba(45, 212, 191, 0.08), transparent 70%), rgba(6, 8, 11, 0.94); }
+  #chap .n { font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: 0.3em; color: #2DD4BF; }
+  #chap .t { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 50px; letter-spacing: -0.03em; color: #E6EBF0; margin-top: 12px; }
+  #chap .r { width: 0; height: 2px; margin-top: 18px; background: linear-gradient(90deg, rgba(45, 212, 191, 0), #2DD4BF, rgba(45, 212, 191, 0)); }
+  /* captions: a slim pill near the bottom edge; karaoke, each word lights up as it's spoken */
+  #cap { position: absolute; z-index: 60; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: 1000px; padding: 6px 15px 7px; border-radius: 11px;
+    background: rgba(10, 13, 18, 0.96); border: 1px solid rgba(255, 255, 255, 0.07); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+    font-family: "Inter", sans-serif; font-weight: 600; font-size: 23px; line-height: 1.3; color: #F2F5F8; text-align: center; white-space: nowrap; opacity: 0; }
+  #cap .w { display: inline-block; transform-origin: 50% 70%; }
+</style></head>
+<body>
+<div id="scenes"></div>
+<div id="chap"><div class="n" id="cn"></div><div class="t" id="ct"></div><div class="r" id="cr"></div></div>
+<div id="cap"></div>
+<script>
+let TL, FR = {};
+const clamp01 = (x) => Math.max(0, Math.min(1, x)); const ease = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+const DIM = [242, 245, 248, 0.42], TEAL = [45, 212, 191, 1], WHITE = [242, 245, 248, 1];
+const mixc = (a, b, p) => a.map((x, i) => x + (b[i] - x) * p);
+async function build() {
+  TL = await (await fetch("timeline.json?" + Date.now())).json();
+  await Promise.all(TL.segments.map((s) => new Promise((ok) => {
+    const f = document.createElement("iframe"); f.src = s.src; document.getElementById("scenes").appendChild(f); FR[s.id] = f;
+    const wait = () => (f.contentWindow && f.contentWindow.ready ? ok() : setTimeout(wait, 100)); f.addEventListener("load", wait);
+  })));
+  window.ready = true;
+}
+window.render = async (t) => {
+  if (!window.ready) return;
+  const F = TL.fade; const jobs = [];
+  TL.segments.forEach((s, i) => {
+    const f = FR[s.id]; const next = TL.segments[i + 1];
+    // visible from its start until the next scene has fully faded in
+    const on = t >= s.start - 0.001 && t < (next ? next.start + F : s.end);
+    f.style.opacity = on ? (i === 0 ? 1 : clamp01((t - s.start) / F)) : 0;
+    f.style.zIndex = i;
+    if (on) jobs.push(Promise.resolve(f.contentWindow.render(s.clock === "global" ? t : t - s.start)));
+  });
+  await Promise.all(jobs);
+  // chapter card: in 0.25 s, hold, out 0.3 s (about 1.1 s)
+  const ch = TL.chapters.find((c) => t >= c.t && t < c.t + 1.15);
+  const chap = document.getElementById("chap");
+  if (ch) { const k = t - ch.t; chap.style.opacity = Math.min(clamp01(k / 0.25), clamp01((1.15 - k) / 0.3));
+    document.getElementById("cn").textContent = ch.num; document.getElementById("ct").textContent = ch.title;
+    document.getElementById("cr").style.width = `${ease((k - 0.1) / 0.6) * 220}px`; }
+  else chap.style.opacity = 0;
+  const c = TL.captions.find((x) => t >= x.s && t < x.e); const cap = document.getElementById("cap");
+  if (c && !ch) {
+    if (cap._c !== c) { cap.innerHTML = c.words.map((w) => `<span class="w">${w.w}</span>`).join(" "); cap._c = c; }
+    cap.style.opacity = Math.min(clamp01((t - c.s) / 0.12), clamp01((c.e - t) / 0.12));
+    // each word: dim until it's spoken, teal with a soft glow while it is, then white (numbers and names stay teal)
+    c.words.forEach((w, i) => {
+      const el = cap.children[i]; const since = t - (w.s - 0.05);
+      let col, glow = 0, lift = 0;
+      if (since < 0) col = DIM;
+      else if (t < w.lit) { const p = ease(since / 0.09); col = mixc(DIM, TEAL, p); glow = p; lift = p; }
+      else { const q = ease((t - w.lit) / 0.2); col = w.k ? TEAL : mixc(TEAL, WHITE, q); glow = 1 - q; lift = 1 - q; }
+      el.style.color = `rgba(${col.map((x, j) => (j < 3 ? Math.round(x) : x.toFixed(3))).join(",")})`;
+      el.style.textShadow = glow > 0.01 ? `0 0 ${(14 * glow).toFixed(1)}px rgba(45, 212, 191, ${(0.55 * glow).toFixed(3)})` : "none";
+      el.style.transform = lift > 0.01 ? `translateY(${(-1.5 * lift).toFixed(2)}px) scale(${(1 + 0.045 * lift).toFixed(4)})` : "none";
+    });
+  } else { cap.style.opacity = 0; cap._c = null; }
+};
+build();
+</script></body></html>

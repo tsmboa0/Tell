@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- "Replayed in Tell": the Jensen Huang market from Tell's own trade history (huang-replay.json, pulled from ClickHouse).
+     The YES price draws across Nov 10–24; wallets under a day old pop in where they bought YES before the news; then the
+     news hits the price. Deterministic: window.render(t) draws the scene at t seconds (about 20 s in all). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  .title { position: absolute; left: 72px; top: 48px; right: 72px; }
+  .title h1 { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 25px; max-width: 640px; letter-spacing: -0.015em; margin-top: 12px; }
+  .stats { position: absolute; right: 72px; top: 50px; display: flex; gap: 34px; text-align: right; }
+  .stat .v { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 12px; color: var(--fg-3); margin-top: 4px; letter-spacing: 0.02em; }
+  svg { position: absolute; left: 0; top: 0; }
+  .callout { position: absolute; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(45, 212, 191, 0.35); background: rgba(12, 18, 25, 0.92);
+             font-size: 14px; color: var(--fg-2); line-height: 1.4; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9); white-space: nowrap; }
+  .callout b { color: var(--fg); font-weight: 600; }
+  .callout .big { font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; display: block; }
+  .news { position: absolute; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); }
+  .src { position: absolute; left: 72px; bottom: 30px; font-size: 12px; color: var(--fg-3); }
+</style></head>
+<body><div class="stage">
+  <div class="glow"></div>
+  <div class="title" id="title">
+    <div class="kicker"><span class="dot"></span>Replayed in Tell · Polymarket</div>
+    <h1>Will Jensen Huang rejoin NVIDIA by November 30?</h1>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stat"><div class="v" id="sWallets">0</div><div class="l">wallets under a day old</div></div>
+    <div class="stat"><div class="v" id="sUsd">$0</div><div class="l">into YES before the news</div></div>
+    <div class="stat"><div class="v" id="sPx">–</div><div class="l">average price paid</div></div>
+  </div>
+  <svg id="svg" width="1280" height="720"></svg>
+  <div class="callout" id="cBig" style="opacity:0"></div>
+  <div class="callout" id="cPay" style="opacity:0"></div>
+  <div class="news" id="newsLabel" style="opacity:0">Nov 23 · 13:57 UTC · the news</div>
+  <div class="src" id="src">Every YES buy at 30¢ or less before the news, by wallets whose first Polymarket trade was under 24 hours earlier. Source: Tell's trade history.</div>
+  <div class="mark"><svg viewBox="0 0 32 32" width="22" height="22" style="position:static"><path d="M14 5.5h13v5h-8v17h-5z" fill="#E6EBF0"/><circle cx="7.5" cy="8" r="3.5" fill="#2DD4BF"/></svg><span>tell</span></div>
+</div>
+<script>
+(async () => {
+  const d = await (await fetch("huang-replay.json")).json();
+  const X0 = 72, X1 = 1208, Y0 = 600, Y1 = 170;   // plot box
+  const T0 = Date.UTC(2026, 10, 12, 12) / 1000, T1 = Date.UTC(2026, 10, 24, 12) / 1000;
+  const x = (t) => X0 + ((t - T0) / (T1 - T0)) * (X1 - X0);
+  // price axis: 0–10¢ takes the bottom 80% (where the story is), 10–100¢ the top 20%, so the flat line and the jump both read
+  const y = (p) => (p <= 0.1 ? Y0 - (p / 0.1) * (Y0 - Y1) * 0.8 : Y0 - (Y0 - Y1) * (0.8 + ((p - 0.1) / 0.9) * 0.2));
+  const svg = document.getElementById("svg"); const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent.appendChild(e); return e; };
+  const defs = el("defs", {});
+  defs.innerHTML = `<linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity="0.22"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  // gridlines and axis labels
+  for (const p of [0, 0.02, 0.04, 0.06, 0.08, 0.1, 1]) {
+    el("line", { x1: X0, x2: X1, y1: y(p), y2: y(p), stroke: "rgba(255,255,255,0.06)", "stroke-dasharray": p === 0.1 ? "4 6" : "" });
+    const tx = el("text", { x: X0 - 12, y: y(p) + 4, fill: "#7D8A99", "font-size": 12, "font-family": "JetBrains Mono", "text-anchor": "end" }); tx.textContent = `${Math.round(p * 100)}¢`;
+  }
+  for (let dday = 13; dday <= 24; dday += 2) {
+    const t = Date.UTC(2026, 10, dday) / 1000;
+    const tx = el("text", { x: x(t), y: Y0 + 26, fill: "#7D8A99", "font-size": 12, "font-family": "JetBrains Mono", "text-anchor": "middle" }); tx.textContent = `Nov ${dday}`;
+  }
+  const pts = d.price.map(([t, p]) => [x(t), y(p), t]);
+  const area = el("path", { fill: "url(#area)" });
+  const line = el("path", { fill: "none", stroke: "#2DD4BF", "stroke-width": 2.4, "stroke-linejoin": "round", filter: "url(#glow)" });
+  const newsX = x(d.news);
+  const newsLine = el("line", { x1: newsX, x2: newsX, y1: Y1 - 20, y2: Y0, stroke: "#E6EBF0", "stroke-opacity": 0, "stroke-dasharray": "3 5" });
+  // the buys: one bubble per wallet, area ~ money; drawn at the price it paid
+  const buys = d.buys.map(([t, usd, px, age]) => ({ t, usd, px, age, cx: x(t), cy: y(px), r: 3 + Math.sqrt(usd) * 0.22 }));
+  const leader = el("line", { stroke: "#2DD4BF", "stroke-opacity": 0, "stroke-width": 1, "stroke-dasharray": "2 4" });
+  const dots = buys.map((b) => el("circle", { cx: b.cx, cy: b.cy, r: 0, fill: "rgba(45,212,191,0.28)", stroke: "#2DD4BF", "stroke-width": 1.4 }));
+  const big = buys.reduce((a, b) => (b.usd > a.usd ? b : a));
+  const lastBuyT = Math.max(...buys.map((b) => b.t));
+  const ease = (k) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
+  const pathTo = (xmax) => {
+    const vis = pts.filter((p) => p[0] <= xmax); if (vis.length < 2) return ["", ""];
+    const dl = vis.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+    return [dl, `${dl}L${vis[vis.length - 1][0].toFixed(1)},${Y0}L${vis[0][0].toFixed(1)},${Y0}Z`];
+  };
+  const $ = (id) => document.getElementById(id);
+  const usd = (v) => "$" + Math.round(v).toLocaleString("en-US");
+  // timeline (seconds): 0–0.6 fade in · 0.6–11 the line draws up to the news · 11–12.2 the jump · then the callouts
+  window.render = (t) => {
+    $("title").style.opacity = ease(t / 0.5); $("stats").style.opacity = ease((t - 0.3) / 0.5); $("src").style.opacity = ease((t - 1) / 0.8) * 0.9;
+    const preNewsX = x(d.news - 1);
+    const xmax = t < 11 ? X0 + ease((t - 0.6) / 10.4) * (preNewsX - X0) * 0.999 + (t >= 0.6 ? 0 : 0) : preNewsX + ease((t - 11) / 1.2) * (X1 - preNewsX);
+    const [dl, da] = pathTo(xmax); line.setAttribute("d", dl); area.setAttribute("d", da);
+    let n = 0, money = 0, shares = 0;
+    buys.forEach((b, i) => {
+      const k = ease((xmax - b.cx) / 18);
+      dots[i].setAttribute("r", (b.r * (k > 0 ? 0.6 + 0.4 * k : 0)).toFixed(2));
+      dots[i].setAttribute("fill", b === big ? "rgba(45,212,191,0.5)" : "rgba(45,212,191,0.28)");
+      if (b.cx <= xmax) { n++; money += b.usd; shares += b.usd / b.px; }
+    });
+    $("sWallets").textContent = n; $("sUsd").textContent = usd(money); $("sPx").textContent = shares ? `${((money / shares) * 100).toFixed(1)}¢` : "–";
+    // the biggest bet, called out as the line passes it
+    const kb = ease((xmax - big.cx) / 40);
+    const cb = $("cBig"); const cbx = big.cx - 150, cby = Y1 + 14 + (1 - kb) * 8;   // in the empty band above the line
+    cb.style.opacity = kb; cb.style.left = `${cbx}px`; cb.style.top = `${cby}px`;
+    leader.setAttribute("x1", big.cx); leader.setAttribute("y1", cby + 62); leader.setAttribute("x2", big.cx); leader.setAttribute("y2", big.cy - big.r - 3); leader.setAttribute("stroke-opacity", kb * 0.8);
+    cb.innerHTML = `<b>${usd(big.usd)}</b> at <b>${(big.px * 100).toFixed(1)}¢</b><br>wallet ${big.age} hours old · ${Math.round((d.news - big.t) / 86400)} days before the news`;
+    // the news
+    const kn = ease((t - 10.6) / 0.6); newsLine.setAttribute("stroke-opacity", kn * 0.7);
+    const nl = $("newsLabel"); nl.style.opacity = kn; nl.style.left = `${newsX - 250}px`; nl.style.top = `${Y1 - 44}px`;
+    // the payout
+    const kp = ease((t - 12.6) / 0.6); const cp = $("cPay"); cp.style.opacity = kp; cp.style.left = `${newsX - 330}px`; cp.style.top = `${Y1 + 6 + (1 - kp) * 8}px`;
+    cp.innerHTML = `<span class="big">37 to 1</span>${usd(big.usd)} at ${(big.px * 100).toFixed(1)}¢ · ≈ ${usd(big.usd / big.px)} if YES`;
+  };
+  window.render(0); window.ready = true;
+})();
+</script></body></html>
