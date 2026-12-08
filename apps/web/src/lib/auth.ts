@@ -22,6 +22,9 @@ interface AuthState {
   load: () => Promise<void>;
   openSignIn: (next?: string | null, mode?: "signin" | "signup") => void;
   closeSignIn: () => void;
+  // the hand-off screen between signing in and the page (components/Entering.tsx)
+  entering: null | "in" | "out";
+  setEntering: (v: null | "in" | "out") => void;
   signInWithGoogle: () => Promise<User>;
   signInWithWallet: (w: DetectedWallet) => Promise<User>;
   signOut: () => Promise<void>;
@@ -48,6 +51,8 @@ export const useAuth = create<AuthState>((set, get) => ({
   user: null,
   ready: false,
   modal: { open: false, next: null, mode: "signin" },
+  entering: null,
+  setEntering: (entering) => set({ entering }),
 
   load: async () => {
     try { const r = await fetch(`${API}/me`, { credentials: "same-origin" }); const j = await r.json(); set({ user: j.user ?? null, ready: true }); }

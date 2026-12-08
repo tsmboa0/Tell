@@ -3,6 +3,8 @@
 import { ArrowLeft, Loader2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { Entering, ENTER_MAX_MS, ENTER_MIN_MS, prefetchDashboard } from "./Entering";
 import { useAuth } from "../lib/auth";
 import { type DetectedWallet, detectWallets, onWalletsChange } from "../lib/wallets";
 import { Logo } from "./Layout";
@@ -38,8 +40,8 @@ const INSTALL = [
 ];
 
 export function SignInModal() {
-  const { modal, closeSignIn, signInWithGoogle, signInWithWallet, user } = useAuth();
-  const nav = useNavigate();
+  const { modal, closeSignIn, signInWithGoogle, signInWithWallet, user, entering, setEntering } = useAuth();
+  const nav = useNavigate(); const qc = useQueryClient();
   const [view, setView] = useState<"main" | "wallets">("main");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -55,16 +57,29 @@ export function SignInModal() {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") closeSignIn(); };
     window.addEventListener("keydown", k); document.body.style.overflow = "hidden";
     setWallets(detectWallets());
+    if (!useAuth.getState().user) void prefetchDashboard(qc);   // same for everyone: ready by the time sign-in finishes
     const off = onWalletsChange(() => setWallets(detectWallets()));
     return () => { window.removeEventListener("keydown", k); document.body.style.overflow = ""; off(); prev?.focus?.(); };
-  }, [modal.open, closeSignIn]);
+  }, [modal.open, closeSignIn, qc]);
 
-  if (!modal.open) return null;
+  if (!modal.open) return entering ? <Entering leaving={entering === "out"} /> : null;
   const linking = !!user;   // already signed in: this connects a wallet to the account
-  const done = () => { const next = modal.next; closeSignIn(); nav(next ?? "/pulse"); };   // signed in: the dashboard, unless they were headed somewhere
+  // signed in: the dashboard, unless they were headed somewhere. A short hand-off screen covers the page until its data
+  // is in (at least ENTER_MIN_MS so it doesn't flicker, at most ENTER_MAX_MS); linking a wallet just closes the window.
+  const done = async () => {
+    const next = modal.next ?? "/pulse"; closeSignIn();
+    if (linking) { nav(next); return; }
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    setEntering("in"); const t0 = Date.now();
+    await Promise.race([next.startsWith("/pulse") ? prefetchDashboard(qc) : Promise.resolve(), wait(ENTER_MAX_MS)]);
+    await wait(Math.max(0, ENTER_MIN_MS - (Date.now() - t0)));
+    nav(next);
+    await wait(300);   // let the page paint underneath, then fade the screen away
+    setEntering("out"); await wait(320); setEntering(null);
+  };
   const run = async (key: string, fn: () => Promise<unknown>) => {
     setBusy(key); setError(null);
-    try { await fn(); done(); }
+    try { await fn(); void done(); }
     catch (e) { setError((e as Error).message.replace(/^.*User rejected.*$/i, "You declined the request in your wallet.")); }
     finally { setBusy(null); }
   };

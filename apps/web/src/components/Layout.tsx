@@ -1,4 +1,5 @@
 // App shell: navigation, ⌘K search, data freshness. Tell is dark-only.
+import { useAuth } from "../lib/auth";
 import { BetaBanner } from "./BetaBanner";
 import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -6,6 +7,7 @@ import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { useSearch, useStatus } from "../lib/api";
 import { AccountMenu } from "./AccountMenu";
 import { SignInModal } from "./SignInModal";
+import { PublicHeader } from "./PublicHeader";
 import { ago } from "../lib/format";
 import { CategoryChip, VenueChip } from "./ui";
 
@@ -99,6 +101,7 @@ function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void })
 
 export function Layout() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const user = useAuth((s) => s.user);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearchOpen((o) => !o); }
@@ -111,10 +114,11 @@ export function Layout() {
     <div className="min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:p-2">Skip to content</a>
       <BetaBanner />
+      {user ? (
       <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-4 px-4">
           <Link to="/" className="shrink-0 rounded-md"><Logo /></Link>
-          <nav aria-label="Main" className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
+          <nav aria-label="Main" data-tour="nav" className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.end}
                 className={({ isActive }) => `whitespace-nowrap rounded-md px-2.5 py-2 text-sm transition-colors ${isActive ? "bg-surface-2 text-fg" : "text-fg-3 hover:text-fg"}`}>
@@ -132,6 +136,7 @@ export function Layout() {
           </div>
         </div>
       </header>
+      ) : <PublicHeader onSearch={() => setSearchOpen(true)} />}
       <main id="main" className="mx-auto max-w-[1440px] overflow-x-clip px-4 py-6">
         <Outlet />
       </main>

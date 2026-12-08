@@ -3,6 +3,7 @@
 // supporting detail (concentration, models, large trades, resolution).
 // Signed out: title, stats and outcome prices only; every intel section is blurred with its own small sign-in pill
 // (the API doesn't send gated data).
+import { earlyFetch } from "../lib/api";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Activity, AlertTriangle, ArrowLeftRight, ArrowUpRight, Award, ChartLine, Flame, History, Layers, ListOrdered, ScrollText, Ruler, ChartPie, CheckCircle2, Clock, Copy, Cpu, ExternalLink, Flag, Gavel, Link2, Lock, Network, Radio, Scale, Share2, ShieldCheck, Star, Target, Trophy, UserPlus, Waves, X, XCircle, Zap } from "lucide-react";
 import { useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
@@ -23,7 +24,7 @@ async function fetchIntel(id: string, focus: string | null): Promise<Intel> {
   const qs = new URLSearchParams();
   if (focus) qs.set("focus", focus);
   if (preview()) qs.set("preview", preview()!);
-  const r = await fetch(`${import.meta.env.BASE_URL}api/intel/market/${encodeURIComponent(id)}${qs.size ? `?${qs}` : ""}`, { credentials: "same-origin" });
+  const r = await earlyFetch(`${import.meta.env.BASE_URL}api/intel/market/${encodeURIComponent(id)}${qs.size ? `?${qs}` : ""}`, { credentials: "same-origin" });
   if (!r.ok) throw new Error(r.status === 404 ? "We don't index this market yet." : `Couldn't load this market (${r.status})`);
   return r.json();
 }

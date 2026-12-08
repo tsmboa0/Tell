@@ -78,8 +78,16 @@ export interface LeaderRow { address: string; n_markets: number; n_trades: numbe
 
 export class ApiError extends Error { constructor(public status: number, message: string) { super(message); } }
 
+/** A request index.html already started for this page (same URL), or a fresh one. Each early response is used once. */
+export function earlyFetch(url: string, init?: RequestInit): Promise<Response> {
+  const early = (window as unknown as { __tellEarly?: Record<string, Promise<Response>> }).__tellEarly;
+  const p = early?.[url];
+  if (p) { delete early![url]; return p.catch(() => fetch(url, init)); }
+  return fetch(url, init);
+}
+
 export async function get<T>(path: string): Promise<T> {
-  const r = await fetch(`${import.meta.env.BASE_URL}api${path}`);
+  const r = await earlyFetch(`${import.meta.env.BASE_URL}api${path}`);
   if (!r.ok) throw new ApiError(r.status, r.status === 404 ? "Not found" : `Request failed (${r.status})`);
   return r.json() as Promise<T>;
 }

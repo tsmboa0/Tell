@@ -7,8 +7,19 @@
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="/brand/tell-profile-picture.svg" />
     <title>Tell · Every market has a tell</title>
-    <!-- start fetching the hero's live tape now, in parallel with the app's code (the app's fetch picks this response up) -->
-    <link rel="preload" href="%BASE_URL%api/home" as="fetch" crossorigin />
+    <!-- start the page's data now, in parallel with the app's code: the homepage's live tape (a preload the app's fetch
+         picks up), or a detail page's read (a fetch the app takes over: lib/api.ts earlyFetch) -->
+    <script>
+      (function () {
+        var base = "%BASE_URL%", api = base + "api", path = "/" + location.pathname.slice(base.length), q = new URLSearchParams(location.search);
+        if (path === "/") { var l = document.createElement("link"); l.rel = "preload"; l.as = "fetch"; l.crossOrigin = "anonymous"; l.href = api + "/home"; document.head.appendChild(l); return; }
+        var m = path.match(/^\/(m|p|w|signals)\/([^/]+)\/?$/); if (!m || q.get("preview")) return;
+        var seg; try { seg = decodeURIComponent(m[2]); } catch (e) { return; }
+        var url = m[1] === "m" ? api + "/intel/market/" + encodeURIComponent(seg) + (q.get("focus") ? "?focus=" + encodeURIComponent(q.get("focus")) : "")
+          : m[1] === "p" ? api + "/intel/perp/" + seg : m[1] === "w" ? api + "/intel/wallet/" + seg : api + "/signals/" + seg;
+        window.__tellEarly = {}; window.__tellEarly[url] = fetch(url, { credentials: "same-origin" });
+      })();
+    </script>
     <!-- Tell is dark-only -->
   </head>
   <body>

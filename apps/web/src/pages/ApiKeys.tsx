@@ -54,14 +54,6 @@ export default function ApiKeys() {
   const example = `curl -H "Authorization: Bearer ${fresh?.key ?? "tell_your_key"}" \\\n  "${apiBase}/intel/search?q=fed"`;
 
   if (!ready) return <div className="space-y-5"><Skeleton className="h-20 rounded-2xl" /><Skeleton className="h-64 rounded-2xl" /></div>;
-  if (!user) return (
-    <div className="mx-auto mt-10 max-w-[520px] rounded-2xl border border-accent/25 bg-[#0c1219] px-8 py-10 text-center">
-      <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-accent/40 bg-accent/10 text-accent"><KeyRound className="size-5" /></span>
-      <h1 className="mt-4 font-display text-[24px] tracking-[-0.02em] text-fg">API keys</h1>
-      <p className="mt-2 text-[13.5px] text-fg-2">Sign in to create keys for Tell's API.</p>
-      <button onClick={() => openSignIn("/api-keys")} className="mt-6 inline-flex h-10 items-center rounded-lg bg-accent px-5 text-[13.5px] font-medium text-bg hover:brightness-110">Sign in</button>
-    </div>
-  );
   const keys = q.data?.keys ?? []; const active = keys.filter((k) => !k.revoked_at).length; const max = q.data?.max_active ?? 10;
   return (
     <div className="mx-auto max-w-[980px] space-y-5 pb-12">

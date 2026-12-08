@@ -38,19 +38,25 @@ const cache = new Map<string, { at: number; value: Promise<unknown> }>();
  * the background (at most one per ttl, and only when someone asks). Only the very first call waits.
  */
 const warmed = new Map<string, { at: number; value: unknown; refreshing: boolean }>();
+const WARM_MAX = 2500;
 const firstBuild = new Map<string, Promise<unknown>>();
 export async function warm<T>(key: string, ttlSeconds: number, fn: () => Promise<T>): Promise<T> {
   const hit = warmed.get(key);
   if (hit) {
     if (Date.now() - hit.at > ttlSeconds * 1000 && !hit.refreshing) {
       hit.refreshing = true;
-      fn().then((value) => warmed.set(key, { at: Date.now(), value, refreshing: false })).catch(() => { hit.refreshing = false; });
+      fn().then((value) => { warmed.delete(key); warmed.set(key, { at: Date.now(), value, refreshing: false }); }).catch(() => { hit.refreshing = false; });
     }
     return hit.value as T;
   }
   let p = firstBuild.get(key) as Promise<T> | undefined;
   if (!p) {
-    p = fn().then((value) => { warmed.set(key, { at: Date.now(), value, refreshing: false }); return value; }).finally(() => firstBuild.delete(key));
+    p = fn().then((value) => {
+      warmed.set(key, { at: Date.now(), value, refreshing: false });
+      // bounded: detail pages are kept per market, so drop the least recently refreshed beyond WARM_MAX
+      if (warmed.size > WARM_MAX) { let drop = warmed.size - WARM_MAX + 200; for (const k of warmed.keys()) { if (drop-- <= 0) break; warmed.delete(k); } }
+      return value;
+    }).finally(() => firstBuild.delete(key));
     firstBuild.set(key, p);
   }
   return p;

@@ -24,7 +24,7 @@ function gradeOf(s: { direction: string | null; resolved_outcome: string | null;
 }
 
 // ---------- status ----------
-api.get("/status", (c) => cached("status", 20, async () => {
+api.get("/status", (c) => warm("status", 20, async () => {
   const [fresh] = await chRows<{ world_last: string; poly_last: string; world_trades: number; poly_trades: number }>(`
     SELECT (SELECT max(block_time) FROM world_fills) AS world_last, (SELECT max(block_time) FROM poly_trades) AS poly_last,
            (SELECT count() FROM world_fills) AS world_trades, (SELECT count() FROM poly_trades) AS poly_trades`);
@@ -47,7 +47,7 @@ api.get("/status", (c) => cached("status", 20, async () => {
 }).then((r) => c.json(r)));
 
 // ---------- pulse ----------
-api.get("/pulse", (c) => cached("pulse", 30, async () => {
+api.get("/pulse", (c) => warm("pulse", 30, async () => {
   const since = "now() - INTERVAL 24 HOUR";
   const [venueStats, hourly, categories, movers, tape, signals, divergence, heat] = await Promise.all([
     chRows<{ venue: string; volume: number; trades: number; wallets: number; markets: number }>(`
@@ -123,7 +123,7 @@ api.get("/flows", async (c) => {
   const hours = intParam(c.req.query("hours"), 1, 1, 24);
   const venue = venueParam(c.req.query("venue"));
   const events = c.req.query("crypto") !== "1";
-  return c.json(await cached(`flows:${hours}:${venue}:${events}`, 20, async () => {
+  return c.json(await warm(`flows:${hours}:${venue}:${events}`, 20, async () => {
     const raw = await chRows<{ venue: string; market_id: string; wallet: string; outcome_side: "YES" | "NO"; usd_sum: number; usd_recent: number; n: number; fs: number }>(`
       WITH x AS (
         SELECT venue, market_id, wallet, outcome_side, usd, t FROM ${trades(venue, `block_time >= now() - INTERVAL ${hours} HOUR`)}

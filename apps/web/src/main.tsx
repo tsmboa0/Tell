@@ -55,8 +55,8 @@ const router = createBrowserRouter([
     { path: "m/:id", element: page(<MarketIntel />) },
     { path: "w", element: page(<SearchPage kind="wallet" />) },
     { path: "p", element: page(<SearchPage kind="perp" />) },
-    { path: "portfolio", element: page(<Portfolio />) },
-    { path: "api-keys", element: page(<ApiKeys />) },
+    { path: "portfolio", element: <Protected title="your portfolio">{page(<Portfolio />)}</Protected> },
+    { path: "api-keys", element: <Protected title="API keys">{page(<ApiKeys />)}</Protected> },
     { path: "w/:address", element: page(<WalletIntel />) },
     { path: "p/:market", element: page(<PerpIntel />) },
     { path: "wallets/:address", element: <Moved to="w" /> },
@@ -71,3 +71,10 @@ createRoot(document.getElementById("root")!).render(
     <QueryClientProvider client={queryClient}><RouterProvider router={router} /></QueryClientProvider>
   </StrictMode>,
 );
+
+// once the app is idle, fetch the detail pages' code, so the first click into a market, wallet, perp or signal
+// doesn't wait for it
+setTimeout(() => {
+  const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 0));
+  idle(() => { void import("./intel/MarketIntel"); void import("./pages/Signal"); void import("./intel/PerpIntel"); void import("./intel/WalletIntel"); });
+}, 2500);

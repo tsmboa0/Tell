@@ -8,7 +8,7 @@
 // Trader skill = percentile of realized PnL among traders with 10+ closing trades.
 import { Hono } from "hono";
 import { currentUser } from "./auth.js";
-import { cached, chRows } from "./db.js";
+import { cached, chRows, warm } from "./db.js";
 
 export const perpIntel = new Hono();
 
@@ -111,7 +111,7 @@ perpIntel.get("/intel/perp/:market", async (c) => {
   if (!/^[A-Z0-9]{1,12}-PERP$/.test(market)) return c.json({ error: "bad market" }, 400);
   const token = process.env.INTEL_PREVIEW_TOKEN;
   const ops = !!(token && token.length >= 24 && c.req.query("preview") === token);
-  const [user, data] = await Promise.all([currentUser(c), cached(`perp-intel:${market}`, 60, () => buildMarket(market))]);
+  const [user, data] = await Promise.all([currentUser(c), warm(`perp-intel:${market}`, 60, () => buildMarket(market))]);
   if (!data) return c.json({ error: "not found" }, 404);
   if (!user && !ops) return c.json({ ...data.header, signed_in: false, locked: true });
   return c.json({ ...data.header, ...data.body, signed_in: !!user, locked: false });

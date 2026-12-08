@@ -72,12 +72,14 @@ function Gate({ title, body }: { title: string; body: string }) {
   );
 }
 
+const SAMPLE_WALLET = "0xaa9f65acf563e0c257b5ba92e6d52301311f0df3";
+
 export default function Portfolio() {
   const user = useAuth((s) => s.user); const ready = useAuth((s) => s.ready);
   const q = useQuery({ queryKey: ["portfolio", user?.id ?? null], enabled: !!user, queryFn: () => get<{ wallets: PortfolioWallet[] }>("/me/portfolio") });
   const [sel, setSel] = useState<string | null>(null);
   if (!ready || (user && q.isLoading)) return <div className="space-y-5"><Skeleton className="h-14 rounded-2xl" /><Skeleton className="h-40 rounded-2xl" /><Skeleton className="h-[480px] rounded-2xl" /></div>;
-  if (!user) return <Gate title="Your wallets, read by Tell" body="Connect a wallet and see it the way Tell sees any wallet." />;
+  if (!user) return <WalletPage address={SAMPLE_WALLET} />;   // the guard shows this blurred behind its sign-in pill
   const wallets = q.data?.wallets ?? [];
   if (!wallets.length) return <Gate title="Add a wallet" body="You're signed in without one. Connect a Solana or EVM wallet to see it here." />;
   const active = wallets.find((w) => w.address === sel) ?? wallets[0]!;

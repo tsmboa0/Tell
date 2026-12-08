@@ -1,0 +1,44 @@
+{
+ "version": "anom-v1",
+ "market_hours": {
+  "fit": 273329,
+  "test": 182692
+ },
+ "markets": 3213,
+ "flag_rate": 0.010000000000000009,
+ "base_rate_big_move_6h": 0.08886541282595845,
+ "auc_big_move_6h": {
+  "model": 0.683015311302888,
+  "rule_biggest_trade": 0.6012972370366034,
+  "volume_only": 0.6208558610649659
+ },
+ "model_flagged": {
+  "n": 1827,
+  "p_big_move_6h": 0.27476737821565406,
+  "mean_abs_move_6h": 0.08326554797553366,
+  "lift": 3.0919496064659238
+ },
+ "model_direction_edge": {
+  "n": 556,
+  "markets": 332,
+  "edge": 0.00834555967194245,
+  "lo": -0.020358760630538916,
+  "hi": 0.03625181010894153
+ },
+ "model_follow_through_6h_c": -0.7688487972541743,
+ "rule_flagged": {
+  "n": 1827,
+  "p_big_move_6h": 0.18664477285166942,
+  "mean_abs_move_6h": 0.06587734867848932,
+  "lift": 2.1003083980176895
+ },
+ "rule_direction_edge": {
+  "n": 894,
+  "markets": 420,
+  "edge": -0.0030442743647651014,
+  "lo": -0.03236198503338852,
+  "hi": 0.02565891129147344
+ },
+ "rule_follow_through_6h_c": -0.3207510816017316,
+ "seconds": 240
+}

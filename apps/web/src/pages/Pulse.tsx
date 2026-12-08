@@ -1,4 +1,5 @@
 // Pulse: the landing dashboard. Read it (Live Brief), see it (The Current, Market Heat), prove it (receipts).
+import { DashboardTour } from "../components/Tour";
 import { useQuery } from "@tanstack/react-query";
 import { HeroSearch, type Trending } from "../home/HeroSearch";
 import { get } from "../lib/api";
@@ -85,7 +86,7 @@ function TheCurrent() {
     <Card>
       <div className="border-b border-line px-4 pb-3 pt-4">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="whitespace-nowrap font-display text-[19px] font-bold tracking-tight text-fg">🔥 Where the money is going right now</h2>
+          <h2 data-tour="flows" className="whitespace-nowrap font-display text-[19px] font-bold tracking-tight text-fg">🔥 Where the money is going right now</h2>
           <div role="tablist" aria-label="View" className="inline-flex items-center gap-0.5 rounded-lg border border-accent/30 bg-accent/[0.06] p-0.5 shadow-[0_0_18px_-8px_rgba(45,212,191,0.6)]">
             {([[true, "Table", Table2], [false, "Chart", ChartSpline]] as const).map(([v, label, Icon]) => (
               <button key={label} role="tab" aria-selected={table === v} onClick={() => setTable(v)}
@@ -141,10 +142,10 @@ function BriefRow({ to, score, type, when, side, sentence, market, logo, action 
   );
 }
 
-function BriefCard({ logos, title, sub, count, children }: { logos: string[]; title: string; sub: string; count: number; children: ReactNode }) {
+function BriefCard({ logos, title, sub, count, children, tour }: { logos: string[]; title: string; sub: string; count: number; children: ReactNode; tour?: string }) {
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-surface">
-      <header className="flex items-center gap-2.5 border-b border-white/[0.05] px-4 py-3">
+      <header data-tour={tour} className="flex items-center gap-2.5 border-b border-white/[0.05] px-4 py-3">
         <span className="flex shrink-0">{logos.map((l, k) => <img key={l} src={`${import.meta.env.BASE_URL}brand/sources/${l}.png`} alt="" className={`size-[22px] ring-2 ring-surface ${l === "phoenix" ? "rounded-[5px]" : "rounded-full"} ${k ? "-ml-1.5" : ""}`} />)}</span>
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-[13.5px] font-semibold text-fg">{title}
@@ -170,7 +171,7 @@ function LiveBrief({ data }: { data: PulseData }) {
   const BASE = import.meta.env.BASE_URL;
   return (
     <div className="flex h-full flex-col gap-4">
-      <BriefCard logos={["world", "polymarket"]} title="Prediction market signals" sub="Committed to Solana · graded on resolution" count={pm.length}>
+      <BriefCard tour="pm-signals" logos={["world", "polymarket"]} title="Prediction market signals" sub="Committed to Solana · graded on resolution" count={pm.length}>
         {pm.length ? pm.map((x) => (
           <BriefRow key={x.id} to={`/signals/${x.id}`} score={x.score} type={TYPE_LABEL[x.type] ?? x.type} when={ago(x.fired_at)}
             side={x.direction ? <SideMini side={x.direction} label={`${x.direction} ${cents(x.price_at_fire)}`} /> : null} sentence={x.sentence}
@@ -179,7 +180,7 @@ function LiveBrief({ data }: { data: PulseData }) {
             action={x.world && x.world.status !== "none" ? <WorldButton link={x.world} size="chip" /> : null} />
         )) : <li><Empty title="No signals yet">Every trade on World and Polymarket is scored as it happens.</Empty></li>}
       </BriefCard>
-      <BriefCard logos={["jupiter", "phoenix"]} title="Perps signals" count={perps.data?.signals.length ?? 0}
+      <BriefCard tour="perp-signals" logos={["jupiter", "phoenix"]} title="Perps signals" count={perps.data?.signals.length ?? 0}
         sub={(() => { const b = perps.data?.scoreboard?.all.h4; return b?.hit != null ? `Right ${Math.round(b.hit * 100)}% of the time at 4h · last 7 days · not yet on-chain` : "Live rules over 48h · not yet on-chain"; })()}>
         {perps.isLoading ? <li className="p-3"><SkeletonRows n={3} /></li> : perps.data?.signals.length ? perps.data.signals.slice(0, 40).map((x) => (
           <BriefRow key={x.id} to={`/p/${x.market}`} score={x.score} type={PTYPE_LABEL[x.type] ?? x.type} when={ago(x.fired_at)}
@@ -298,6 +299,7 @@ export default function Pulse() {
   if (error && !data) return <Card><ErrorState error={error} retry={refetch} /></Card>;
   return (
     <div className="space-y-4">
+      <DashboardTour />
       {/* the dashboard opens on search: the same box as the homepage hero */}
       <div className="relative flex flex-col items-center pb-6 pt-4">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-6 h-48 bg-[radial-gradient(ellipse_at_50%_0%,rgba(45,212,191,0.08),transparent_65%)]" />

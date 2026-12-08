@@ -1,0 +1,286 @@
+{
+ "version": "cascade-v1",
+ "markets": [
+  "ANSEM-PERP",
+  "ANT-PERP",
+  "BP-PERP",
+  "BTC-PERP",
+  "CHIP-PERP",
+  "ENA-PERP",
+  "ETH-PERP",
+  "FARTCOIN-PERP",
+  "GOLD-PERP",
+  "GOOGL-PERP",
+  "HYPE-PERP",
+  "JTO-PERP",
+  "JUP-PERP",
+  "LIT-PERP",
+  "MEGA-PERP",
+  "MON-PERP",
+  "MU-PERP",
+  "NEAR-PERP",
+  "NVDA-PERP",
+  "PUMP-PERP",
+  "SILVER-PERP",
+  "SKR-PERP",
+  "SNDK-PERP",
+  "SOL-PERP",
+  "SPCX-PERP",
+  "STONK-PERP",
+  "SUI-PERP",
+  "TSLA-PERP",
+  "VVV-PERP",
+  "WLD-PERP",
+  "WTIOIL-PERP",
+  "XPL-PERP",
+  "XRP-PERP",
+  "ZEC-PERP"
+ ],
+ "steps": {
+  "train": 499524,
+  "test": 214083
+ },
+ "wave_rate_test": 0.004797204822428684,
+ "waves_in_test": 1027,
+ "metrics": {
+  "model": {
+   "auc": 0.9652235626921132,
+   "average_precision": 0.10333153487327115,
+   "precision_top_1pct": 0.12424100887435778,
+   "precision_top_5pct": 0.07351704810836059,
+   "waves_caught_in_top_5pct": 0.7663096397273612
+  },
+  "model_without_fuel": {
+   "auc": 0.9580810480535602,
+   "average_precision": 0.07524149555697035,
+   "precision_top_1pct": 0.09528257823446988,
+   "precision_top_5pct": 0.06380196170014012,
+   "waves_caught_in_top_5pct": 0.6650438169425511
+  },
+  "baseline_small_logistic": {
+   "auc": 0.950726194783501,
+   "average_precision": 0.0845846259181622,
+   "precision_top_1pct": 0.10789350770667912,
+   "precision_top_5pct": 0.06473610462400747,
+   "waves_caught_in_top_5pct": 0.6747809152872444
+  },
+  "baseline_liquidations_keep_coming": {
+   "auc": 0.4488552049565604,
+   "average_precision": 0.04352896578859268,
+   "precision_top_1pct": 0.10462400747314339,
+   "precision_top_5pct": 0.007707340237064635,
+   "waves_caught_in_top_5pct": 0.41090555014605645
+  }
+ },
+ "brier": {
+  "model": 0.004748576224485475,
+  "base_rate": 0.004790646837902184
+ },
+ "by_market": {
+  "ANSEM-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "ANT-PERP": {
+   "steps": 1695,
+   "waves": 4,
+   "auc_model": 0.20224719101123595,
+   "auc_keep_coming": 0.9271880544056772
+  },
+  "BP-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "BTC-PERP": {
+   "steps": 6436,
+   "waves": 327,
+   "auc_model": 0.6928885691787773,
+   "auc_keep_coming": 0.7062157752911806
+  },
+  "CHIP-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "ENA-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "ETH-PERP": {
+   "steps": 6436,
+   "waves": 326,
+   "auc_model": 0.6896912935648087,
+   "auc_keep_coming": 0.6585048647997349
+  },
+  "FARTCOIN-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "GOLD-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "GOOGL-PERP": {
+   "steps": 6436,
+   "waves": 4,
+   "auc_model": 0.6793765547263683,
+   "auc_keep_coming": 0.31024564676616917
+  },
+  "HYPE-PERP": {
+   "steps": 6436,
+   "waves": 4,
+   "auc_model": 0.27036691542288555,
+   "auc_keep_coming": 0.7472014925373134
+  },
+  "JTO-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "JUP-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "LIT-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "MEGA-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "MON-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "MU-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "NEAR-PERP": {
+   "steps": 6436,
+   "waves": 8,
+   "auc_model": 0.8386356565028003,
+   "auc_keep_coming": 0.2637289981331674
+  },
+  "NVDA-PERP": {
+   "steps": 6436,
+   "waves": 2,
+   "auc_model": 0.8797792974821262,
+   "auc_keep_coming": 0.23453528131799817
+  },
+  "PUMP-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "SILVER-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "SKR-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "SNDK-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "SOL-PERP": {
+   "steps": 6436,
+   "waves": 329,
+   "auc_model": 0.7088626684312137,
+   "auc_keep_coming": 0.6740996305500241
+  },
+  "SPCX-PERP": {
+   "steps": 6436,
+   "waves": 7,
+   "auc_model": 0.8154345265871163,
+   "auc_keep_coming": 0.3586538675199431
+  },
+  "STONK-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "SUI-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "TSLA-PERP": {
+   "steps": 6436,
+   "waves": 4,
+   "auc_model": 0.8844838308457712,
+   "auc_keep_coming": 0.6420242537313433
+  },
+  "VVV-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "WLD-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "WTIOIL-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "XPL-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "XRP-PERP": {
+   "steps": 6436,
+   "waves": 0,
+   "auc_model": null,
+   "auc_keep_coming": null
+  },
+  "ZEC-PERP": {
+   "steps": 6436,
+   "waves": 12,
+   "auc_model": 0.6042834163553341,
+   "auc_keep_coming": 0.4947592361975924
+  }
+ },
+ "seconds": 35
+}

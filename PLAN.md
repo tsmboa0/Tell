@@ -1,7 +1,7 @@
 # Tell: Product and Build Plan
 
-> **Every market has a tell.**
-> Tell is an on-chain intelligence platform for prediction markets and perps on Solana. It reads every trade, works out who is behind it and how good they are, flags flow that looks informed, checks every settlement, and grades its own signals in public.
+> **Every market has a tell.**  
+> Tell is an intelligence platform for prediction markets and perps on Solana. It reads every trade, works out who is behind it and how good they are, flags flow that looks informed, checks every settlement, and grades its own signals in public.
 
 This document is the complete plan for building Tell. Someone who has never seen the earlier conversations should be able to pick it up and build the platform end to end. It covers product, design, architecture, data, schemas, engines, ML, visuals, APIs, build phases, operations and risks.
 
@@ -54,6 +54,7 @@ This document is the complete plan for building Tell. Someone who has never seen
 ## 1. What Tell is
 
 In poker, a *tell* is a small behaviour that gives away what a player holds. Markets have tells too:
+
 - a brand-new wallet buying a 9¢ long shot hours before the news breaks
 - a group of linked wallets quietly accumulating one outcome
 - skilled traders turning against the crowd
@@ -112,7 +113,7 @@ Tell never trades for anyone, never holds funds and never asks a user to sign a 
    - the Receipts Wall track record
    - Tell Replay
 
-   These are memorable, useful and not copied from anyone.
+    These are memorable, useful and not copied from anyone.
 
 ---
 
@@ -181,7 +182,7 @@ This is one signal's life, using the illustrative example from the design work. 
    - in alerts for users watching the market, the entity, or "score ≥ 85"
    - through the WebSocket and webhooks
 
-   Free users see it 15 minutes later.
+    Free users see it 15 minutes later.
 7. **19:15: cluster accumulation.** Two more E-0412 wallets buy 41,700 YES at 12¢, and a "cluster accumulation" signal (score 88) fires.
 8. **23:10: the news breaks.** The news matcher sees a press report; Polymarket's matching market jumps at 23:10 too, confirming the news clock. Lead time is 4h 28m.
 9. **Dec 5, 01:12: resolution.** The World operator resolves YES. Settlement Watch checks the official result: **Verified**.
@@ -280,22 +281,22 @@ This is one signal's life, using the illustrative example from the design work. 
 
 ## 9. Data sources
 
-| Source | What it gives | On-chain? | Access | Phase |
-|---|---|---|---|---|
-| **Yellowstone gRPC (Geyser)** | Live transactions and account updates for World's program, outcome mints, CASH/USDC transfers, perps programs | ✅ | Paid provider: Helius, Triton, QuickNode or Chainstack | 0 |
-| **RPC** | Transaction lookups, account reads, archive history | ✅ | Same provider | 0 |
-| **Substreams `world-predict@v0.1.0`** | World events: `split`, `merge`, `initialize_market`, `determine_outcome`, `redeem_outcome_for_users`, `close_market` (start block ~431000000). **Does not cover fills or prices.** | ✅ | substreams.dev (StreamingFast or Pinax endpoint) | 0 |
-| **World market catalog** | Question text, rules, categories, end times, mint addresses. Endpoint: `markets-api-proxy.world-xyz.workers.dev/api/v1/markets`, **undocumented and may change** | ❌ | Public; ask World for an official feed | 0 |
-| **chainstacklabs/world-xyz-research** | Program IDs, reverse-engineered decode notes | n/a | GitHub. **Do not run its `selfserve/` scripts: they broadcast real mainnet transactions.** | 0 |
-| **Pyth (Hermes)** | Crypto prices for fair value and crypto-market settlement checks | ✅/API | Free | 0 |
-| **GDELT** (+ optional paid news API) | News timestamps for "no news yet" and lead time | ❌ | Free / paid | 0 |
-| **Polymarket** | Market metadata (Gamma API), prices and trades (CLOB API, on-chain on Polygon via public datasets or subgraphs), resolutions | partly ✅ (Polygon) | Free | 0 (history for training), 1 (live cross-ref) |
-| **Kalshi public API** | Market prices and trade prints (no wallets) | ❌ | Free tier | 1 |
-| **Odds API** (e.g. The Odds API) | Bookmaker consensus for sports fair value | ❌ | Paid tier | 1 |
-| **Exchange and bridge wallet labels** | Who owns hot wallets, bridges, market makers | ❌ | Build our own list from public sources; optional paid labels later | 0 (seed list) |
-| **Drift / Jupiter Perps / Phoenix** | Positions, fills, funding, liquidations, oracle prices | ✅ mostly | On-chain accounts + official SDKs/data APIs | 1 |
-| **DFlow** | Route and maker identification for World fills (JanusFI, BisonFI) | ✅ | On-chain; optional read-only quote API for indicative prices (check terms) | 0 |
-| **Jupiter Prediction API** (`api.jup.ag/prediction/v1`) | Possible extra Solana prediction data | ❌ | Public | Later, optional |
+| Source                                                  | What it gives                                                                                                                                                                      | On-chain?          | Access                                                                                         | Phase                                        |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **Yellowstone gRPC (Geyser)**                           | Live transactions and account updates for World's program, outcome mints, CASH/USDC transfers, perps programs                                                                      | ✅                  | Paid provider: Helius, Triton, QuickNode or Chainstack                                         | 0                                            |
+| **RPC**                                                 | Transaction lookups, account reads, archive history                                                                                                                                | ✅                  | Same provider                                                                                  | 0                                            |
+| **Substreams** `world-predict@v0.1.0`                   | World events: `split`, `merge`, `initialize_market`, `determine_outcome`, `redeem_outcome_for_users`, `close_market` (start block ~431000000). **Does not cover fills or prices.** | ✅                  | substreams.dev (StreamingFast or Pinax endpoint)                                               | 0                                            |
+| **World market catalog**                                | Question text, rules, categories, end times, mint addresses. Endpoint: `markets-api-proxy.world-xyz.workers.dev/api/v1/markets`, **undocumented and may change**                   | ❌                  | Public; ask World for an official feed                                                         | 0                                            |
+| **chainstacklabs/world-xyz-research**                   | Program IDs, reverse-engineered decode notes                                                                                                                                       | n/a                | GitHub. **Do not run its** `selfserve/` **scripts: they broadcast real mainnet transactions.** | 0                                            |
+| **Pyth (Hermes)**                                       | Crypto prices for fair value and crypto-market settlement checks                                                                                                                   | ✅/API              | Free                                                                                           | 0                                            |
+| **GDELT** (+ optional paid news API)                    | News timestamps for "no news yet" and lead time                                                                                                                                    | ❌                  | Free / paid                                                                                    | 0                                            |
+| **Polymarket**                                          | Market metadata (Gamma API), prices and trades (CLOB API, on-chain on Polygon via public datasets or subgraphs), resolutions                                                       | partly ✅ (Polygon) | Free                                                                                           | 0 (history for training), 1 (live cross-ref) |
+| **Kalshi public API**                                   | Market prices and trade prints (no wallets)                                                                                                                                        | ❌                  | Free tier                                                                                      | 1                                            |
+| **Odds API** (e.g. The Odds API)                        | Bookmaker consensus for sports fair value                                                                                                                                          | ❌                  | Paid tier                                                                                      | 1                                            |
+| **Exchange and bridge wallet labels**                   | Who owns hot wallets, bridges, market makers                                                                                                                                       | ❌                  | Build our own list from public sources; optional paid labels later                             | 0 (seed list)                                |
+| **Drift / Jupiter Perps / Phoenix**                     | Positions, fills, funding, liquidations, oracle prices                                                                                                                             | ✅ mostly           | On-chain accounts + official SDKs/data APIs                                                    | 1                                            |
+| **DFlow**                                               | Route and maker identification for World fills (JanusFI, BisonFI)                                                                                                                  | ✅                  | On-chain; optional read-only quote API for indicative prices (check terms)                     | 0                                            |
+| **Jupiter Prediction API** (`api.jup.ag/prediction/v1`) | Possible extra Solana prediction data                                                                                                                                              | ❌                  | Public                                                                                         | Later, optional                              |
 
 **API keys needed for the hackathon:** one Geyser/RPC provider plan. Everything else (Substreams, World catalog, Pyth, GDELT, Polymarket public APIs) needs no key or only a free key. **No World API key is needed** to read World, because everything except question text lives on-chain.
 
@@ -323,6 +324,7 @@ Subscriptions on Yellowstone gRPC:
 3. **Slots and blocks** for timing and lag measurement.
 
 For each transaction, emit `tx.raw` containing:
+
 - signature, slot, block time
 - account keys (including those loaded from lookup tables)
 - instructions and inner instructions
@@ -381,6 +383,7 @@ The validation target is 100% agreement with a hand-labelled golden set of 200 t
 ### 10.3 Transfers (funding graph input)
 
 Decode SOL, USDC and CASH transfers (system and token programs, inner instructions included) involving any wallet that has ever touched World or the perps venues, plus one hop out. Emit `transfer` events. Ingesting every Solana transfer is unnecessary and expensive, so maintain a **watch set** that grows:
+
 - whenever a new wallet trades, its last 30 days of inbound funding are backfilled through RPC
 - its funders are added to the watch set with a time-to-live
 
@@ -665,6 +668,7 @@ Every message has `{ "v": 1, "id": "...", "ts": "...", "kind": "...", "data": {.
 ### 12.1 Enricher
 
 For each fill, attach as-of-trade-time context (never future data):
+
 - **Wallet:** age, prior trade count, categories traded, skill and percentile, entity id, labels.
 - **Funding:**
   - the minutes since the last inbound funding
@@ -706,6 +710,7 @@ lean_yes = Σ_w (skill_w⁺ · yes_exposure_w) / Σ_w (skill_w⁺ · |exposure_w
 ### 12.3 Knowability
 
 A per-market 0..1 prior for how much the outcome can be known before it's public:
+
 - **High:** award winners decided in advance, corporate announcements, lineups.
 - **Low:** live sports scores, crypto price thresholds.
 
@@ -775,6 +780,7 @@ The **sentence** is generated from a template per signal type, filled with value
 | 20 | **Fair-value gap** | World crypto market price differs from the perps/Pyth-implied probability by ≥ 10¢ | fair value |
 
 Every signal type has:
+
 - a template sentence
 - a visual twin (which visual shows it, §22)
 - a grading rule (§16.3)
@@ -825,7 +831,8 @@ Kalshi has no wallet data, so it never trains wallet-level models. The 15-minute
 
 **Unit:** one taker fill.
 
-**Label `informed = 1`** when all of these hold:
+**Label** `informed = 1` when all of these hold:
+
 1. the position is in the direction of the eventual resolution
 2. the fill happened ≥ 60 minutes before the **public moment**: the earliest of a matched news timestamp or an external price jump (≥ 15¢ within 10 min on Polymarket/Kalshi)
 3. the market moved ≥ 20¢ toward the outcome between the fill and resolution
@@ -833,6 +840,7 @@ Kalshi has no wallet data, so it never trains wallet-level models. The 15-minute
 Otherwise the label is 0. Markets with no detectable public moment (gradual drift) are excluded from training.
 
 **Features** (all computable on World too, same names as `trade_features`):
+
 - size: `size_vs_liquidity`, `surprise`, `price`
 - wallet: `wallet_age_hours`, `wallet_prior_trades`, `entity_skill_pct`
 - funding: `funded_minutes_before`, `funder_entity_skill_pct`
@@ -840,11 +848,13 @@ Otherwise the label is 0. Markets with no detectable public moment (gradual drif
 - context: `news_hits_24h`, `vol_zscore_1h`, `concurrent_entity_wallets`, `ext_price_gap`
 
 **Transfer to World:**
+
 - drop venue-specific features
 - recalibrate probabilities with isotonic regression on World graded signals as they arrive
 - fine-tune (continue boosting) on World labels once there are ≥ 500 labelled fills
 
 **Metrics:**
+
 - precision at score ≥ 0.75
 - AUC
 - Brier score
@@ -855,6 +865,7 @@ Otherwise the label is 0. Markets with no detectable public moment (gradual drif
 ### 14.4 Wallet linking (`link`) in detail
 
 Candidate pairs, so we don't score all pairs:
+
 - direct transfers
 - a shared funder within 24h
 - shared deposit addresses at an exchange (the same deposit address receives from both wallets)
@@ -862,6 +873,7 @@ Candidate pairs, so we don't score all pairs:
 - similar priority-fee and compute-budget patterns
 
 **Pair features:**
+
 - transfer count and volume between the pair
 - the funder's identity and age
 - time-gap distributions
@@ -872,6 +884,7 @@ Candidate pairs, so we don't score all pairs:
 - whether both wallets are fresh
 
 **Weak labels:**
+
 - positive: direct funding where the funded wallet's first action follows within 10 min; circular transfers
 - negative: random pairs in the same market with no shared funder
 
@@ -920,7 +933,7 @@ For every World market, the rules text is parsed (LLM extraction + human review 
 
 Other kinds: `sports_result` (team, match id, counting regulation time or extra time), `award_winner`, `official_announcement` (source URL pattern), `rate_decision`, `manual`.
 
-**Checks after `determine_outcome`:**
+**Checks after** `determine_outcome`**:**
 
 | Status | Meaning |
 |---|---|
@@ -931,6 +944,7 @@ Other kinds: `sports_result` (team, match id, counting regulation time or extra 
 | **Pending** | Not yet due |
 
 **Evidence sources:**
+
 - Pyth historical prices for crypto markets (Phase 0)
 - a results API for sports (Phase 1)
 - an official URL plus archived snapshot for announcements (Phase 1)
@@ -952,6 +966,7 @@ Each check stores its evidence, links to the snapshot, the resolution transactio
 ### 16.2 Verify (public)
 
 The `/ledger` page and `GET /v1/ledger/signals/{id}` return:
+
 - the canonical payload
 - the hash
 - the Merkle proof
@@ -972,6 +987,7 @@ A small open-source verifier (`packages/ledger-verify`, which also runs in the b
 | Settlement | Not graded; it's evidence |
 
 The ledger page shows:
+
 - hit rate by type, category and score band
 - calibration (score band vs hit rate)
 - median lead time
@@ -981,7 +997,7 @@ The ledger page shows:
 
 ## 17. Perps intelligence
 
-**Venues:** Drift, Jupiter Perps, Phoenix (confirm Phoenix perps). Ingest positions, fills, liquidations, funding and oracle prices, and normalise them to the `perps_*` tables.
+**Venues:** Drift, Jupiter Perps, Phoenix (confirm Phoenix perps). Ingest positions, fills, liquidations, funding and oracle prices, and normalise them to the `perps_`* tables.
 
 What users get:
 
@@ -1051,6 +1067,7 @@ Pagination is cursor-based. Rate limits are per plan, with `X-RateLimit-*` heade
 ### 19.2 WebSocket (`wss://api.tell…/v1/stream`)
 
 Channels:
+
 - `signals` (filterable)
 - `fills:{market}`
 - `market:{id}` (price, lean)
@@ -1063,6 +1080,7 @@ Messages use the bus event envelope.
 ### 19.3 MCP server
 
 Tools for AI agents, all read-only:
+
 - `search_markets`
 - `get_market`
 - `get_signals`
@@ -1119,6 +1137,7 @@ It's packaged as `packages/mcp` and runs over Streamable HTTP with API-key auth.
 | `--ctx` | `#9AA3AE` | `#5E6A78` | Crowd, context series |
 
 **Fonts:**
+
 - Space Grotesk (display, 500–700)
 - Inter (UI and body, 400–700)
 - JetBrains Mono (numbers, addresses, data)
@@ -1163,6 +1182,7 @@ Every insight is told twice, **as a sentence and as a scene**, and both lead to 
 **The drawer.** Clicking any wallet, market, entity or signal anywhere opens the right-side context drawer without leaving the page. Two drawers can be pinned to compare.
 
 **Rules:**
+
 1. The content is new; the chart forms are familiar or built on a known metaphor.
 2. Every chart's headline states its takeaway ("Smart money disagrees most on these 5 markets"), not its type.
 3. One encoding per channel per chart.
@@ -1393,6 +1413,7 @@ Each element lists its purpose, data, encoding, interactions, text twin, impleme
 ### 22.23 Standard analytics components
 
 KPI tiles with sparklines, data tables (sortable, column chooser, CSV export, sticky headers), line and area charts with a crosshair tooltip, bar charts, sparklines and status pills. Shared rules:
+
 - 2px lines
 - rounded data ends on bars
 - recessive grid
@@ -1404,6 +1425,7 @@ KPI tiles with sparklines, data tables (sortable, column chooser, CSV export, st
 ## 23. Pages and screens
 
 **App shell (every page):**
+
 - Top bar:
   - logo
   - `⌘K` search (markets, wallets, entities, signals, transactions)
@@ -1449,6 +1471,7 @@ The landing dashboard: what's happening, what deserves a look, and whether you c
 ### 23.2 Radar (`/radar`)
 
 All live signals.
+
 - Filters: type, score, category, entity, model-vs-rules disagreement.
 - Default view: a table with score, sentence, market, wallet/entity, lead indicators and a mini bubble chart.
 - Optional view: the beeswarm with brushing.
@@ -1468,6 +1491,7 @@ All live signals.
 ### 23.4 Markets explorer (`/markets`)
 
 A table of World markets with columns:
+
 - price + sparkline
 - 24h volume
 - signals
@@ -1538,6 +1562,7 @@ Filters by category and status; the Market Heat treemap toggle is at the top.
 ### 23.12 Portfolio (`/portfolio`)
 
 Read-only, for a connected wallet.
+
 - World positions with P&L.
 - Smart-money lean vs your side per position.
 - Protective alerts (e.g. "skilled wallets turned against your position").
@@ -1571,6 +1596,7 @@ Model cards: version history, training data, offline metrics, live graded metric
 **Sign-in:** Sign-in with Solana (message signature only, no transactions) or an email magic link.
 
 **Onboarding (3 steps):**
+
 1. Pick interests (categories, perps assets).
 2. Optionally connect a wallet for Portfolio.
 3. Choose alert channels.
@@ -1678,6 +1704,7 @@ Today is Dec 5, so this is about three days. Cut ruthlessly and use recorded dat
 | 0.17 | Demo script, 3-minute video, submission write-up | Submitted before Dec 8, 4pm ET |
 
 **Demo script (3 minutes):**
+
 1. Pulse live: The Current flowing.
 2. A teal stream fires, and the Live Brief sentence appears; hover it to link.
 3. Drag the Time Ribbon back to a historic tell and watch fresh wallets pour into a long shot.
@@ -1688,36 +1715,43 @@ Today is Dec 5, so this is about three days. Cut ruthlessly and use recorded dat
 8. Close on the API and MCP.
 
 **Fallbacks:**
+
 - If live World flow is thin during judging, run the demo from a recorded replay (`fixtures/replays/`), clearly labelled "replay".
 - If Geyser access is delayed, poll RPC every 2s.
 
 ### Phase 1: v1, daily-useful (suggested Jan → Feb 2027)
 
 **Ingestion:**
+
 - Rust ingest-stream and decoder
 - Redpanda
 - full World history backfill
 - the finalized-commitment revert path
 
 **Entities:**
+
 - the `link` model v1 + Leiden
 - the full Entity Constellation page with time slider and path finder
 
 **Signals:**
+
 - all prediction-market types 1–14
 - news matcher (`news`) and news clock from Polymarket/Kalshi live prices
 - cross-venue matcher (`xmatch`)
 
 **ML:**
+
 - weekly retraining pipeline, shadow mode, drift monitoring
 - `style` clustering
 - Wallet DNA everywhere
 
 **Pages:**
+
 - Radar, Markets explorer, Leaderboards with funnel, Wallet profile, Settlement (sports + announcements), Ledger, Research, Portfolio
 - Alerts with Telegram, Discord, email and webhooks
 
 **Perps v1:**
+
 - ingestion for Drift and Jupiter Perps (Phoenix if confirmed)
 - liquidation map, tier positioning, whale tracker, funding
 - signals 15–18

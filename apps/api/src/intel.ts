@@ -9,7 +9,7 @@
 import { Hono } from "hono";
 import { currentUser } from "./auth.js";
 import { worldCached, worldLinks } from "./world.js";
-import { cached, chRows, pgRows } from "./db.js";
+import { cached, chRows, pgRows, warm } from "./db.js";
 import { isId, trades, venueOf, type Venue } from "./sql.js";
 
 export const intel = new Hono();
@@ -462,14 +462,14 @@ intel.get("/intel/market/:id", async (c) => {
   if (focusQ && !isId(focusQ)) return c.json({ error: "bad focus" }, 400);
   const token = process.env.INTEL_PREVIEW_TOKEN;   // lets ops check full responses (and timings) without a browser session
   const ops = !!(token && token.length >= 24 && c.req.query("preview") === token);
-  const [user, h] = await Promise.all([currentUser(c), cached(`intel-h:${id}:${focusQ ?? ""}`, TTL, () => buildHeader(id, focusQ))]);
+  const [user, h] = await Promise.all([currentUser(c), warm(`intel-h:${id}:${focusQ ?? ""}`, TTL, () => buildHeader(id, focusQ))]);
   if (!h) return c.json({ error: "not found" }, 404);
   const timing = ops ? { header: h.ms } : undefined;
   if (!user && !ops) {   // signed out: prices and activity only; the read and the leans are the product
     const outcomes = h.header.outcomes.map(({ read: _r, skilled_share: _s, crowd_share: _c, ...o }) => o);
     return c.json({ ...h.header, outcomes, signed_in: false, locked: true });
   }
-  const b = await cached(`intel-b:${id}:${h.header.focus}`, TTL, () => buildBody(h));
+  const b = await warm(`intel-b:${id}:${h.header.focus}`, TTL, () => buildBody(h));
   return c.json({ ...h.header, signed_in: !!user, locked: false, ...b.body, ...(timing ? { _timing: { ...timing, body: b.ms } } : {}) });
 });
 

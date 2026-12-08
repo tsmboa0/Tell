@@ -1,13 +1,14 @@
 // Nav account area: Sign up / Sign in when signed out; an account menu (identities, connect wallet, sign out) when in.
-import { Briefcase, Check, KeyRound, LayoutDashboard, LogOut, Wallet } from "lucide-react";
-import { Link, useLocation } from "react-router";
+import { Briefcase, Check, Compass, KeyRound, LayoutDashboard, LogOut, Wallet } from "lucide-react";
+import { startTour, TOUR_KEY } from "./Tour";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { userLabel, useAuth } from "../lib/auth";
 import { Glyph } from "./Addr";
 
 export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { user, ready, openSignIn, signOut } = useAuth();
-  const loc = useLocation(); const onDashboard = loc.pathname.startsWith("/pulse");
+  const loc = useLocation(); const nav = useNavigate(); const onDashboard = loc.pathname.startsWith("/pulse");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -64,6 +65,10 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
           <Link role="menuitem" to="/portfolio" onClick={() => setOpen(false)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-fg-2 hover:bg-surface-2 hover:text-fg">
             <Briefcase className="size-4" aria-hidden />Portfolio
           </Link>
+          <button role="menuitem" onClick={() => { setOpen(false); try { localStorage.removeItem(TOUR_KEY); } catch { /* private mode */ } if (loc.pathname.startsWith("/pulse")) startTour(); else nav("/pulse"); }}
+            className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-fg-2 hover:bg-surface-2 hover:text-fg">
+            <Compass className="size-4" aria-hidden />Take the tour
+          </button>
           <Link role="menuitem" to="/api-keys" onClick={() => setOpen(false)} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-fg-2 hover:bg-surface-2 hover:text-fg">
             <KeyRound className="size-4" aria-hidden />API keys
           </Link>

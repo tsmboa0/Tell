@@ -1,13 +1,12 @@
 // Public landing page. Hero: the live tape of real trades (TapeField), the one line that matters, and the depth numbers.
 import { BetaBanner } from "../components/BetaBanner";
 import { useQuery } from "@tanstack/react-query";
-import { Check, Languages, Search } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Logo } from "../components/Layout";
 import { get } from "../lib/api";
 import { useAuth, useRequireAuth } from "../lib/auth";
-import { AccountMenu } from "../components/AccountMenu";
+import { PublicHeader } from "../components/PublicHeader";
 import { SignInModal } from "../components/SignInModal";
 import { int } from "../lib/format";
 import { Api } from "./sections/Api";
@@ -28,60 +27,6 @@ const BASE = import.meta.env.BASE_URL;
 // the demo renders the real market page (d3, canvas): load it on its own so the hero stays light
 const Demo = lazy(() => import("./sections/Demo"));
 const DemoSection = () => <Suspense fallback={<div className="h-[760px]" />}><Demo /></Suspense>;
-
-function LanguageMenu() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", close); document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc); };
-  }, [open]);
-  return (
-    <div ref={ref} className="relative">
-      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Language" className="grid size-8 place-items-center rounded-md text-fg-3 transition hover:bg-surface-2 hover:text-fg">
-        <Languages className="size-4" aria-hidden />
-      </button>
-      {open && (
-        <ul className="absolute right-0 top-10 z-40 w-44 rounded-lg border border-line-2 bg-surface p-1 text-[13px] shadow-2xl" role="menu">
-          {[["English", true], ["Español", false], ["Português", false], ["中文", false], ["日本語", false]].map(([l, on]) => (
-            <li key={l as string}><button role="menuitem" disabled={!on} onClick={() => setOpen(false)}
-              className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left ${on ? "text-fg hover:bg-surface-2" : "cursor-default text-fg-3"}`}>
-              {l as string}{on ? <Check className="size-3.5 text-accent" aria-hidden /> : <span className="text-[10px] uppercase tracking-wider">soon</span>}
-            </button></li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-function Nav() {
-  return (
-    <header className="absolute inset-x-0 top-0 z-30">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-8 px-8 text-[13.5px]">
-        <Link to="/" className="rounded-md"><Logo /></Link>
-        <nav aria-label="Main" className="flex items-center gap-1">
-          {[["Product", "#product"], ["Signals", "/signals"], ["Portfolio", "/portfolio"], ["Ledger", "/ledger"], ["API", "#api"], ["Methodology", "#methodology"]].map(([label, to]) =>
-            to!.startsWith("#")
-              ? <a key={label} href={to} className="rounded-md px-3 py-2 text-fg-3 transition-colors hover:text-fg">{label}</a>
-              : <Link key={label} to={to!} className="rounded-md px-3 py-2 text-fg-3 transition-colors hover:text-fg">{label}</Link>)}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <button onClick={() => window.dispatchEvent(new Event("tell:focus-search"))}
-            className="mr-1 flex h-8 w-[260px] items-center gap-2 rounded-md border border-line-2/80 bg-surface/50 px-2.5 text-[12.5px] text-fg-3 backdrop-blur transition hover:border-fg-3 hover:text-fg-2">
-            <Search className="size-3.5" aria-hidden /><span className="flex-1 text-left">Search markets, perps, wallets</span>
-            <kbd className="rounded border border-line-2 px-1 font-mono text-[10px] leading-4">/</kbd>
-          </button>
-          <LanguageMenu />
-          <AccountMenu />
-        </div>
-      </div>
-    </header>
-  );
-}
 
 function Source({ name, src, children }: { name: string; src?: string; children?: React.ReactNode }) {
   return (
@@ -139,7 +84,7 @@ function Hero() {
       {data && <TapeField trades={data.trades} headline={text} onOpen={() => requireAuth("/signals")} />}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,var(--bg)_0%,color-mix(in_oklab,var(--bg)_72%,transparent)_30%,transparent_62%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-bg to-transparent" />
-      <Nav />
+      <PublicHeader overlay onSearch={() => window.dispatchEvent(new Event("tell:focus-search"))} />
       {/* top-anchored flow: headline, value line, stats, search; spacing scales with the viewport height */}
       {/* centred between the nav (64px) and the logo band when there's room; on short screens auto margins collapse to 0
           and the card runs on under the band */}

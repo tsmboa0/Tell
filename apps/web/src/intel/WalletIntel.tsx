@@ -1,6 +1,7 @@
 // Wallet intel page: who this wallet is (header, Wallet Read), what it holds and held (flow map with the wallet as the
 // hub), how good it is (lifetime PnL, where it wins, skill by category), and what surrounds it (signals, funding,
 // perps, linked wallets). Same visual language as the market page. Signed out: identity and public activity only.
+import { earlyFetch } from "../lib/api";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { AlertTriangle, ArrowDownLeft, ArrowUpRight, BadgeCheck, CheckCircle2, Clock, ExternalLink, Fingerprint, Flame, Gauge as GaugeIcon, ScanSearch, Share2, ShieldCheck, Sparkles, Star, Target, XCircle, Zap } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -45,7 +46,7 @@ interface WalletIntel {
 }
 
 async function fetchWallet(address: string): Promise<WalletIntel> {
-  const r = await fetch(`${BASE}api/intel/wallet/${address}${preview() ? `?preview=${preview()}` : ""}`, { credentials: "same-origin" });
+  const r = await earlyFetch(`${BASE}api/intel/wallet/${address}${preview() ? `?preview=${preview()}` : ""}`, { credentials: "same-origin" });
   if (!r.ok) throw new Error(r.status === 400 ? "That isn't a wallet address we recognise." : `Couldn't load this wallet (${r.status})`);
   return r.json();
 }

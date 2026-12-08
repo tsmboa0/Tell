@@ -2,6 +2,7 @@
 // market as the hub (long = blue, short = rose, red ring = near liquidation), positions closest to liquidation and the
 // liquidation ladder, post-mortems of the biggest moves, skilled vs crowd, price with liquidations, big trades.
 // Signed out: the header only (public market stats), every section locked.
+import { earlyFetch } from "../lib/api";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { AlertTriangle, ArrowDownRight, ArrowUpRight, CheckCircle2, Clock, Flame, Gauge as GaugeIcon, Layers, ScanSearch, Share2, Star, Target, Users, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -43,7 +44,7 @@ interface PerpIntelData {
 }
 
 async function fetchPerp(market: string): Promise<PerpIntelData> {
-  const r = await fetch(`${BASE}api/intel/perp/${market}${preview() ? `?preview=${preview()}` : ""}`, { credentials: "same-origin" });
+  const r = await earlyFetch(`${BASE}api/intel/perp/${market}${preview() ? `?preview=${preview()}` : ""}`, { credentials: "same-origin" });
   if (!r.ok) throw new Error(r.status === 404 ? "We don't index that perp market yet." : `Couldn't load this market (${r.status})`);
   return r.json();
 }

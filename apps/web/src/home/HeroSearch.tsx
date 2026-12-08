@@ -169,7 +169,7 @@ export function HeroSearch({ trending }: { trending: Trending | undefined }) {
         style={{ maskImage: "linear-gradient(to bottom, #000 40%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 40%, transparent 100%)" }} />
       <div className="relative overflow-hidden rounded-[18px] border border-white/[0.08] bg-[color-mix(in_oklab,var(--surface)_72%,transparent)] backdrop-blur-xl"
         style={{ maskImage: "linear-gradient(to bottom, #000 58%, rgba(0,0,0,0.22) 84%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 58%, rgba(0,0,0,0.22) 84%, transparent 100%)" }}>
-        <label className="flex h-[58px] cursor-text items-center gap-3 px-5" onClick={() => input.current?.focus()}>
+        <label data-tour="search" className="flex h-[58px] cursor-text items-center gap-3 px-5" onClick={() => input.current?.focus()}>
           <Search className="size-4 shrink-0 text-fg-3" aria-hidden />
           <span className="relative flex min-w-0 flex-1 items-center">
             <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}

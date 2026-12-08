@@ -33,3 +33,5 @@ logs/
 # local exports (the API reads apps/api/data/world-markets.json)
 /world-markets.json
 /world-market-links.txt
+/ml/data/
+/ml/.venv/
