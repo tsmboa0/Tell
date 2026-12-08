@@ -6,6 +6,7 @@
 // Skilled vs crowd compares the share of each group's open-position VALUE on YES. Comparing the two groups on the same
 // measure cancels the cheap-side bias (a dollar buys many more 5¢ shares than 95¢ shares), so only the difference is used.
 // Signed-out callers get the header (event, outcomes, read) only: gated sections are not sent at all.
+import { marketAnomaly } from "./anomaly.js";
 import { Hono } from "hono";
 import { currentUser } from "./auth.js";
 import { worldCached, worldLinks } from "./world.js";
@@ -469,8 +470,11 @@ intel.get("/intel/market/:id", async (c) => {
     const outcomes = h.header.outcomes.map(({ read: _r, skilled_share: _s, crowd_share: _c, ...o }) => o);
     return c.json({ ...h.header, outcomes, signed_in: false, locked: true });
   }
-  const b = await warm(`intel-b:${id}:${h.header.focus}`, TTL, () => buildBody(h));
-  return c.json({ ...h.header, signed_in: !!user, locked: false, ...b.body, ...(timing ? { _timing: { ...timing, body: b.ms } } : {}) });
+  const [b, anomaly] = await Promise.all([
+    warm(`intel-b:${id}:${h.header.focus}`, TTL, () => buildBody(h)),
+    warm(`anom:${h.header.focus}`, 300, () => marketAnomaly(String(h.header.focus)).catch(() => null)),   // the anomaly model (ml/anom)
+  ]);
+  return c.json({ ...h.header, signed_in: !!user, locked: false, ...b.body, anomaly, ...(timing ? { _timing: { ...timing, body: b.ms } } : {}) });
 });
 
 function gradeOf(direction: string | null, outcome: string | null, price: number | null) {

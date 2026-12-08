@@ -94,7 +94,7 @@ walletIntel.get("/intel/wallet/:address", async (c) => {
 });
 
 async function build(addr: string, poly: boolean) {
-  const [ps, scores, ents, sigs, perps, funding, profile] = await Promise.all([
+  const [ps, scores, ents, sigs, perps, funding, profile, styled] = await Promise.all([
     positions(addr, poly),
     pgRows<{ category: string; n_markets: number; n_trades: number; volume_usd: number; pnl_usd: number; roi: number | null; edge: number | null; skill: number | null; skill_pct: number | null }>(
       "SELECT category, n_markets, n_trades, volume_usd, pnl_usd, roi, edge, skill, skill_pct FROM wallet_scores WHERE address = $1", [addr]),
@@ -112,6 +112,8 @@ async function build(addr: string, poly: boolean) {
       SELECT 'out', f.wallet, f.asset, f.amount, f.block_time, NULL, NULL FROM wallet_funding f WHERE f.funder = $1
       ORDER BY block_time DESC LIMIT 30`, [addr]),
     poly ? Promise.resolve([] as any[]) : pgRows<any>("SELECT first_tx_at, tx_count_est, established FROM wallet_profile WHERE address = $1", [addr]),
+    // the trader-style model (ml/style): Polymarket wallets with 20+ trades
+    poly ? pgRows<{ style: string }>("SELECT style FROM wallet_style WHERE wallet = $1", [addr]).catch(() => []) : Promise.resolve([] as Array<{ style: string }>),
   ]);
   const all = scores.find((s) => s.category === "all"); const ev = scores.find((s) => s.category === "event");
   const resolved = ps.filter((p) => p.status === "resolved" && p.bought > 0);
@@ -143,7 +145,7 @@ async function build(addr: string, poly: boolean) {
   const categories = scores.filter((s) => s.category.startsWith("cat:") && Number(s.n_markets) > 0).map((s) => ({ name: s.category.slice(4), markets: Number(s.n_markets),
     skill_pct: s.skill_pct == null ? null : Number(s.skill_pct), edge: s.edge == null ? null : Number(s.edge), pnl: Number(s.pnl_usd ?? 0), volume: Number(s.volume_usd ?? 0) }))
     .sort((a, b) => b.volume - a.volume);
-  const style = styleOf(ps);
+  const style = { ...styleOf(ps), model: styled[0]?.style ?? null };   // model label first, the rule labels as detail
   const skill_pct = ev?.skill_pct ?? all?.skill_pct ?? null;
   const edge = ev?.edge ?? all?.edge ?? null;
   const read = {

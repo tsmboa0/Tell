@@ -32,6 +32,9 @@ export interface ModelRow {
 export interface MarketIntel {
   event: { id: string; title: string; image: string | null; venue: "world" | "polymarket"; category: string | null; ends_at: string | null; status: string; multi: boolean; volume: number; volume_24h: number; trades: number };
   outcomes: Outcome[]; headline: string; focus: string;
+  // the anomaly model (ml/anom; signed in only): is this market behaving abnormally in its latest active hour?
+  anomaly?: { model: string; level: "high" | "elevated" | "normal"; score: number; hour: string; drivers: string[]; lean: "YES" | "NO" | null;
+    tested: { p_big_move_high: number; p_big_move_elevated: number; base_rate: number } } | null;
   tiles: { signals_14d: number; outsized_7d: number; fresh_7d: number | null; skilled_wallets: number };
   signed_in: boolean; locked: boolean; _timing?: Record<string, Record<string, number>>;
   bubbles?: { caption: string; nodes: Bubble[]; links: MapLink[]; funders: string[] };

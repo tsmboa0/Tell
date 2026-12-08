@@ -10,7 +10,7 @@ import { Glyph } from "../components/Addr";
 import { Empty, ErrorState, Skeleton } from "../components/ui";
 import { useAuth } from "../lib/auth";
 import { ago, cents, int, short, TYPE_LABEL, usd, utc } from "../lib/format";
-import { Gauge, RemoteImg, WorldButton, type WorldLinkT } from "./bits";
+import { Gauge, ModelPill, RemoteImg, WorldButton, type WorldLinkT } from "./bits";
 import { FlowGraph, type FlowNode } from "./FlowGraph";
 import { Calibration, PnlCurve } from "./IntelCharts";
 import { FakeLines, FakeRows, HeaderAction, LockedPanel, Panel, Pill, SIGNAL_ICON, signedUsd, topText, useWatch } from "./MarketIntel";
@@ -33,7 +33,7 @@ interface WalletIntel {
   signed_in: boolean; locked: boolean;
   pnl?: { realized: number; unrealized: number; total: number; scored: number | null };
   read?: { skill_pct: number | null; scored_markets: number; edge: number | null; win_rate: number | null; resolved: number; sentence: string;
-    style: { labels: string[]; avg_entry: number; median_stake: number; top_category: { name: string; share: number } | null; trades_per_market: number } };
+    style: { labels: string[]; model?: string | null; avg_entry: number; median_stake: number; top_category: { name: string; share: number } | null; trades_per_market: number } };
   map?: { nodes: MapNodeW[] };
   pnl_series?: Array<{ d: string; pnl: number }>;
   calibration?: Array<{ lo: number; hi: number; n: number; win_rate: number | null; avg_entry: number | null }>;
@@ -105,6 +105,12 @@ function WalletHeader({ d, tab, perps }: { d: WalletIntel; tab: Tab; perps?: Wal
             {d.read?.win_rate != null && <Pill title="Share of resolved positions that won"><span className="num text-fg">{pct(d.read.win_rate)}</span> won · {d.read.resolved} resolved</Pill>}
             {d.read?.edge != null && <Pill title="Average edge per dollar: the share that won minus the price paid"><span className="num text-fg">{cents1(d.read.edge)}</span> avg edge</Pill>}
             <Pill><span className="num text-fg">{d.activity.open}</span> open position{d.activity.open === 1 ? "" : "s"}</Pill>
+            {d.read?.style.model && (
+              <ModelPill icon={<Sparkles className="size-3.5" />} label="Style" value={d.read.style.model} level="normal" model="style-v1"
+                tested="Five styles found across 298k Polymarket wallets with 20+ trades, by how they trade (prices, size, pace, selling, categories, timing). The groups hold when re-fit on resampled data (stability 0.77). A description, not a forecast.">
+                {STYLE_ABOUT[d.read.style.model] ?? "How this wallet trades, compared with 298k others."}
+              </ModelPill>
+            )}
             {d.activity.perp_markets > 0 && <Pill><span className="num text-fg">{usd(d.activity.perp_volume)}</span> perps volume</Pill>}
             {d.entity && <Pill tone="accent" title="Wallets we believe share an owner"><span className="num">{d.entity.size}</span> linked wallets</Pill>}
               </>
@@ -126,6 +132,16 @@ function WalletHeader({ d, tab, perps }: { d: WalletIntel; tab: Tab; perps?: Wal
 
 // ---------- the Wallet Read (prediction markets) ----------
 type Tab = "pm" | "perps";
+// the style model's five styles (ml/style), short enough for the read's step; the header pill gives the full name
+const STYLE_SHORT: Record<string, string> = { "Favourite buyer": "Favourite", "Late, near-resolution trader": "Last-day", "Politics specialist": "Politics",
+  "Flipper": "Flipper", "Long-shot hunter": "Long-shot" };
+const STYLE_ABOUT: Record<string, string> = {
+  "Favourite buyer": "Mostly buys outcomes priced 80¢ and up, and holds them.",
+  "Late, near-resolution trader": "Trades a lot in the last 24 hours before markets settle.",
+  "Politics specialist": "Most of its trading is in political markets.",
+  "Flipper": "Sells a large share of what it buys, trading in and out of the same markets.",
+  "Long-shot hunter": "Mostly buys outcomes priced under 20¢.",
+};
 function pmSteps(d: WalletIntel, locked: boolean): ReadStep[] {
   const r = d.read; const a = d.activity;
   return [
@@ -133,7 +149,8 @@ function pmSteps(d: WalletIntel, locked: boolean): ReadStep[] {
     { icon: CheckCircle2, title: "Resolved", value: r?.resolved ?? 0, fmt: (v) => int(v), sub: r?.win_rate != null ? `${pct(r.win_rate)} won` : "positions", open: !locked },
     { icon: Fingerprint, title: "Skill", value: 1, fmt: () => (r?.skill_pct != null ? topText(r.skill_pct) : "–"), sub: r ? `${r.scored_markets} scored markets` : "", open: !locked },
     { icon: GaugeIcon, title: "Edge", value: Math.abs((r?.edge ?? 0) * 100), fmt: (v) => (r?.edge == null ? "–" : `${(r.edge ?? 0) >= 0 ? "+" : "−"}${Math.round(v)}¢`), sub: "avg per $1", open: !locked },
-    { icon: Sparkles, title: "Style", value: 1, fmt: () => r?.style.labels[0] ?? "–", sub: r?.style.labels.slice(1).join(" · ") || `avg entry ${cents(r?.style.avg_entry ?? null)}`, open: !locked },
+    { icon: Sparkles, title: "Style", value: 1, fmt: () => (r?.style.model ? STYLE_SHORT[r.style.model] ?? r.style.model : r?.style.labels[0] ?? "–"),
+      sub: r?.style.model ? `Style model · ${r.style.labels.slice(0, 2).join(" · ") || `avg entry ${cents(r.style.avg_entry)}`}` : r?.style.labels.slice(1).join(" · ") || `avg entry ${cents(r?.style.avg_entry ?? null)}`, open: !locked },
   ];
 }
 function PmReadResult({ d, ease }: { d: WalletIntel; ease: number }) {

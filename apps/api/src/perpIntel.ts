@@ -6,6 +6,7 @@
 // Liquidation levels are estimated for Jupiter positions only (the venue that publishes leverage per position):
 //   long ≈ entry × (1 − 1/leverage), short ≈ entry × (1 + 1/leverage)  (fees and maintenance margin ignored).
 // Trader skill = percentile of realized PnL among traders with 10+ closing trades.
+import { cascadeRisk } from "./cascade.js";
 import { Hono } from "hono";
 import { currentUser } from "./auth.js";
 import { cached, chRows, warm } from "./db.js";
@@ -111,10 +112,11 @@ perpIntel.get("/intel/perp/:market", async (c) => {
   if (!/^[A-Z0-9]{1,12}-PERP$/.test(market)) return c.json({ error: "bad market" }, 400);
   const token = process.env.INTEL_PREVIEW_TOKEN;
   const ops = !!(token && token.length >= 24 && c.req.query("preview") === token);
-  const [user, data] = await Promise.all([currentUser(c), warm(`perp-intel:${market}`, 60, () => buildMarket(market))]);
+  const [user, data, cascade] = await Promise.all([currentUser(c), warm(`perp-intel:${market}`, 60, () => buildMarket(market)),
+    warm(`cascade:${market}`, 300, () => cascadeRisk(market).catch(() => null))]);   // the cascade-risk model (ml/cascade)
   if (!data) return c.json({ error: "not found" }, 404);
   if (!user && !ops) return c.json({ ...data.header, signed_in: false, locked: true });
-  return c.json({ ...data.header, ...data.body, signed_in: !!user, locked: false });
+  return c.json({ ...data.header, ...data.body, cascade, signed_in: !!user, locked: false });
 });
 
 async function buildMarket(market: string) {

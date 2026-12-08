@@ -5,14 +5,14 @@
 // (the API doesn't send gated data).
 import { earlyFetch } from "../lib/api";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Activity, AlertTriangle, ArrowLeftRight, ArrowUpRight, Award, ChartLine, Flame, History, Layers, ListOrdered, ScrollText, Ruler, ChartPie, CheckCircle2, Clock, Copy, Cpu, ExternalLink, Flag, Gavel, Link2, Lock, Network, Radio, Scale, Share2, ShieldCheck, Star, Target, Trophy, UserPlus, Waves, X, XCircle, Zap } from "lucide-react";
+import { Activity, Radar, AlertTriangle, ArrowLeftRight, ArrowUpRight, Award, ChartLine, Flame, History, Layers, ListOrdered, ScrollText, Ruler, ChartPie, CheckCircle2, Clock, Copy, Cpu, ExternalLink, Flag, Gavel, Link2, Lock, Network, Radio, Scale, Share2, ShieldCheck, Star, Target, Trophy, UserPlus, Waves, X, XCircle, Zap } from "lucide-react";
 import { useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { Glyph } from "../components/Addr";
 import { CategoryChip, Empty, ErrorState, Skeleton, VenueChip } from "../components/ui";
 import { useAuth } from "../lib/auth";
 import { ago, cents, int, move, short, TYPE_LABEL, until, usd, utc } from "../lib/format";
-import { RemoteImg, WorldButton, type WorldLinkT } from "./bits";
+import { ModelPill, RemoteImg, WorldButton, type WorldLinkT } from "./bits";
 import { FlowGraph, type FlowNode } from "./FlowGraph";
 import { TellRead } from "./TellRead";
 import { Concentration, MomentsStrip, SmartCrowdLines } from "./IntelCharts";
@@ -222,6 +222,13 @@ function EventHeader({ d, onOutcomes }: { d: Intel; onOutcomes: () => void }) {
             <Pill title="Money in trades at least 3x this market's usual large trade"><span className="num text-fg">{usd(d.tiles.outsized_7d)}</span> outsized · 7d</Pill>
             <Pill title="Positions held by wallets in the top 25% by track record, across outcomes"><span className="num text-fg">{int(d.tiles.skilled_wallets)}</span> skilled positions</Pill>
             {d.tiles.fresh_7d != null && <Pill title="Money from wallets under a day old"><span className="num text-fg">{usd(d.tiles.fresh_7d)}</span> new-wallet · 7d</Pill>}
+            {d.anomaly && (
+              <ModelPill icon={<Radar className="size-3.5" />} label="Activity" level={d.anomaly.level} model={d.anomaly.model}
+                value={d.anomaly.level === "high" ? "Highly unusual" : d.anomaly.level === "elevated" ? "Unusual" : "Normal"}
+                tested={`On months it never saw, the hours it flagged most strongly were followed by a 5¢+ price move within 6 hours ${Math.round(d.anomaly.tested.p_big_move_high * 100)}% of the time, against ${Math.round(d.anomaly.tested.base_rate * 100)}% for an ordinary hour. It warns that something is happening; it doesn't say which way.`}>
+                {d.anomaly.level === "normal" ? "This market's last active hour looked like its usual hours." : `In the hour from ${new Date(d.anomaly.hour).toUTCString().slice(17, 22)} UTC: ${d.anomaly.drivers.length ? d.anomaly.drivers.join("; ") : "an unusual mix of money, wallets and price movement"}${d.anomaly.lean ? `, mostly toward ${d.anomaly.lean}` : ""}.`}
+              </ModelPill>
+            )}
           </div>
         </div>
         <div className="flex flex-col items-end gap-2">

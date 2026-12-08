@@ -1,6 +1,7 @@
 // Small shared pieces for the intel pages.
 import { ArrowUpRight } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 /** A venue-hosted image (public link) with a graceful fallback: initials, or whatever `fallback` renders. */
 export function RemoteImg({ src, alt, className = "", fallback }: { src: string | null | undefined; alt: string; className?: string; fallback?: ReactNode }) {
@@ -70,5 +71,30 @@ export function PhoenixButton({ market, venues, size = "sm", className = "", lab
       className={`inline-flex shrink-0 items-center justify-center rounded-lg bg-[#ff8a3d] font-semibold text-[#1a0d03] shadow-[0_8px_24px_-12px_rgba(255,138,61,0.6)] transition hover:bg-[#ff9c58] ${s.box} ${className}`}>
       <img src={`${import.meta.env.BASE_URL}brand/sources/phoenix.png`} alt="" className={`${s.img} rounded-[4px]`} />{label ?? (size === "xs" || size === "chip" ? "Phoenix" : "Trade on Phoenix")}<ArrowUpRight className="size-3 opacity-70" />
     </a>
+  );
+}
+
+/** A model's reading as a header pill, with a quiet hover card: what it says now, and how well it did when tested.
+ *  The card is drawn above the page (portal), so a header that clips its overflow can't cut it off. */
+export function ModelPill({ icon, label, value, level, children, tested, model }: {
+  icon: ReactNode; label: string; value: string; level: "high" | "elevated" | "normal"; children?: ReactNode; tested: string; model: string;
+}) {
+  const [at, setAt] = useState<{ left: number; top: number } | null>(null);
+  const show = (e: { currentTarget: HTMLElement }) => { const r = e.currentTarget.getBoundingClientRect(); setAt({ left: Math.min(r.left, window.innerWidth - 316), top: r.bottom + 8 }); };
+  const tone = level === "high" ? "border-crit/40 bg-crit/10 text-crit" : level === "elevated" ? "border-heat-2/40 bg-heat-2/10 text-heat-2" : "border-white/[0.08] bg-white/[0.03] text-fg-2";
+  return (
+    <>
+      <span tabIndex={0} onMouseEnter={show} onFocus={show} onMouseLeave={() => setAt(null)} onBlur={() => setAt(null)}
+        className={`inline-flex h-8 cursor-default items-center gap-1.5 rounded-full border px-3 text-[12.5px] outline-none transition hover:border-white/[0.16] ${tone}`}>
+        {level !== "normal" && <span className="size-1.5 rounded-full bg-current motion-safe:animate-pulse" />}
+        {icon}<span className="text-fg-2">{label}</span><span className="font-medium">{value}</span>
+      </span>
+      {at && createPortal(
+        <span role="tooltip" style={at} className="pointer-events-none fixed z-[80] block w-[300px] rounded-xl border border-white/[0.08] bg-[#0b1118]/95 p-3 text-[11.5px] leading-relaxed text-fg-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md motion-safe:animate-[tour-fade_150ms_ease-out_both]">
+          {children && <span className="block text-[12px] text-fg-2">{children}</span>}
+          <span className="mt-2 block border-t border-white/[0.06] pt-2"><span className="font-medium text-fg-2">How good is it? </span>{tested}</span>
+          <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-fg-3/70">Tell model · {model}</span>
+        </span>, document.body)}
+    </>
   );
 }

@@ -4,13 +4,13 @@
 // Signed out: the header only (public market stats), every section locked.
 import { earlyFetch } from "../lib/api";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { AlertTriangle, ArrowDownRight, ArrowUpRight, CheckCircle2, Clock, Flame, Gauge as GaugeIcon, Layers, ScanSearch, Share2, Star, Target, Users, XCircle } from "lucide-react";
+import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, CheckCircle2, Clock, Flame, Gauge as GaugeIcon, Layers, ScanSearch, Share2, Star, Target, Users, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Empty, ErrorState, Skeleton } from "../components/ui";
 import { useAuth } from "../lib/auth";
 import { ago, int, short, usd } from "../lib/format";
-import { Gauge, PhoenixButton } from "./bits";
+import { Gauge, ModelPill, PhoenixButton } from "./bits";
 import { FlowGraph, type FlowNode } from "./FlowGraph";
 import { SmartCrowdLines } from "./IntelCharts";
 import { FakeLines, FakeRows, HeaderAction, LockedPanel, Panel, Pill, signedUsd, topText, useWatch } from "./MarketIntel";
@@ -32,6 +32,10 @@ interface PerpIntelData {
   market: string; venues: string[]; price: number; change_24h: number | null; vol_24h: number; trades_24h: number; traders_24h: number; liq_24h: number;
   buy_24h: number; sell_24h: number; volume: number; trades: number; since: string | null; venue_split: Array<{ venue: string; vol: number; trades: number }>;
   signed_in: boolean; locked: boolean;
+  // the cascade-risk model (ml/cascade; signed in only): the chance the next hour brings a liquidation wave
+  cascade?: { model: string; p: number; vs_normal: number; level: "high" | "elevated" | "normal"; step: string; liquidated_last_hour: number;
+    fuel: { longs_within_2pct: number; longs_within_5pct: number; shorts_within_2pct: number; shorts_within_5pct: number };
+    tested: { wave_rate_high: number; wave_rate_elevated: number; base_rate: number; waves_caught_top5: number } } | null;
   read?: { score: number; dir: "long" | "short" | null; confidence: "high" | "medium" | "low"; components: Comp[]; sentence: string };
   nodes?: Trader[]; lines?: Array<{ d: string; skilled: number | null; crowd: number | null; liq_long: number; liq_short: number }>;
   price_series?: Array<{ t: string; p: number; vol: number; liq_long: number; liq_short: number }>;
@@ -88,6 +92,14 @@ function PerpHeader({ d }: { d: PerpIntelData }) {
                 <span className="relative h-1.5 w-14 overflow-hidden rounded-full bg-no/60"><span className="absolute inset-y-0 left-0 bg-yes" style={{ width: `${buyShare * 100}%` }} /></span>
                 <span className="num text-fg">{Math.round(buyShare * 100)}%</span> buying
               </Pill>
+            )}
+            {d.cascade && (
+              <ModelPill icon={<Activity className="size-3.5" />} label="Cascade risk · 1h" level={d.cascade.level} model={d.cascade.model}
+                value={d.cascade.level === "normal" ? "Normal" : `${d.cascade.level === "high" ? "High" : "Elevated"} · ${d.cascade.vs_normal >= 10 ? Math.round(d.cascade.vs_normal) : d.cascade.vs_normal.toFixed(1)}× normal`}
+                tested={`On weeks it never saw, the riskiest 5% of moments held ${Math.round(d.cascade.tested.waves_caught_top5 * 100)}% of all liquidation waves. A wave: the next hour's liquidations reach 5× this market's usual hour and $100k.`}>
+                {`${(d.cascade.p * 100).toFixed(d.cascade.p < 0.01 ? 2 : 1)}% chance the next hour brings a liquidation wave (normal: ${(d.cascade.tested.base_rate * 100).toFixed(1)}%). `}
+                {`Leverage opened in the last 48 hours with a liquidation price within 2% of here: ${usd(d.cascade.fuel.longs_within_2pct)} long, ${usd(d.cascade.fuel.shorts_within_2pct)} short (some since closed). Liquidated in the last hour: ${usd(d.cascade.liquidated_last_hour)}.`}
+              </ModelPill>
             )}
             {d.funding && <Pill title={`${VENUE[d.funding.venue] ?? d.funding.venue} funding: ${(d.funding.hourly * 100).toFixed(4)}% per hour. Positive: longs pay shorts.`}>Funding <span className={`num ${d.funding.apr >= 0 ? "text-yes" : "text-no"}`}>{d.funding.apr >= 0 ? "+" : ""}{(d.funding.apr * 100).toFixed(1)}%</span> APR</Pill>}
           </div>
